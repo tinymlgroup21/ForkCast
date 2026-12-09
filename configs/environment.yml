@@ -1,0 +1,21 @@
+# Conda environment for forkcast_eval (spec section 11). These are the CPU packages; the
+# LLM methods also need a CUDA build of PyTorch, transformers, peft and vllm.
+name: forkworld
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - lightgbm=4.6
+  # CPU PyTorch from conda-forge, which shares the OpenMP runtime with lightgbm.
+  # For the LLM methods, replace it with the CUDA build.
+  - pytorch=2.14
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - pandas==3.1.1
+      - pyarrow==26.0.1
+      - scipy==1.17.1
+      - scikit-learn==1.9.1
+      - pyyaml==6.0.4
+      - tabulate
+      - pytest==9.2.0

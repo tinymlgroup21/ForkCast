@@ -1,0 +1,16 @@
+# Method 7, few-shot LLM (spec section 6.7).
+k: 16
+history_mode: without
+# The model runs only on a GPU: set run_model: true in a config of your own to call it.
+run_model: false
+model: Qwen/Qwen3-8B
+backend: vllm                # vllm or transformers
+temperature: 0
+max_new_tokens: 200
+samples: 1                   # 10 for the sampling variant at temperature 0.7
+max_model_len: 8192
+# GPU economy: prompts for the main units only (cpt units stay unavailable), and
+# the residual percentiles for the other text sets come from one inner fold
+# (about a fifth of the training side) instead of five.
+main_units_only: true
+residual_inner_folds: 1

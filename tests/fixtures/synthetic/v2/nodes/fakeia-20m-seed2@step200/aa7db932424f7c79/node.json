@@ -1,0 +1,23 @@
+{
+ "parent": "/fake/nodes_v2/fakeia-20m-seed2@step200/678b46c75891b1e1/ckpt",
+ "action": {
+  "act_order": true,
+  "bits": 4,
+  "method": "gptq",
+  "op": "quant"
+ },
+ "gpu_seconds": {
+  "load": 0.5,
+  "action": 0.5,
+  "downstream": 50.0,
+  "nll_heldout_c4": 0.5,
+  "nll_heldout_fwe": 0.5,
+  "nll_heldout_wiki26": 0.5,
+  "nll_wikitext_val": 0.5
+ },
+ "check": {
+  "sparsity": 0.5,
+  "max_levels_in_group": 16
+ },
+ "stored_dtype": null
+}

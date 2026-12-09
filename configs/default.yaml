@@ -1,0 +1,74 @@
+# Default configuration of the ForkCast evaluation (spec sections 11 and 12).
+# Relative paths are resolved against the repo root (the parent of configs/).
+
+results_root: results
+seed: 0
+
+data:
+  root: data/forkcast_db
+  sealed_root: data/forkcast_db_sealed
+
+labels:
+  version: v2
+
+registry:
+  allow_hash_mismatch: false
+  allow_count_drift: false
+  expected_counts: configs/expected_counts.yaml
+
+sealed:
+  unseal: false
+
+# Continue-training units are tagged cpt and excluded from the main rows (Q5).
+include_cpt: false
+
+history:
+  # Q6: tokens seen for SmolLM2 and Qwen3 are unavailable by default.
+  published_totals: false
+  published_total_tokens:
+    SmolLM2-135M@main: 2.0e12
+    SmolLM2-360M@main: 4.0e12
+    Qwen3-0.6B-Base@main: 3.6e13
+  # Pretraining schedules per family (spec section 3.4).
+  schedules:
+    pythia:
+      tokens_per_step: 2097152
+      total_steps: 143000
+      warmup_steps: 1430
+      min_lr_ratio: 0.1
+  # Peak pretraining learning rate per family and size (protocol.md section 4).
+  # The first matching rule wins. A rule without params_nominal matches every size.
+  eta0:
+    - {family: pythia, params_nominal: 7.0e7, eta0: 1.0e-3, source: published}
+    - {family: pythia, params_nominal: 1.62e8, eta0: 6.0e-4, source: published}
+    - {family: pythia, params_nominal: 4.05e8, eta0: 3.0e-4, source: published}
+    - {family: smollm2, eta0: 3.0e-3, source: published}
+    - {family: qwen3, eta0: 3.093717666268823e-4, source: "assumed: Pythia size-LR relation"}
+
+intervals:
+  conformal: false
+
+splits:
+  config: configs/splits.yaml
+
+noise:
+  # Section 5.6: a (size, stage) stratum needs this many pairs, else the global value.
+  min_pairs_stratum: 10
+  bootstrap_resamples: 2000
+  triple_draws: 20000
+  # Section 5.4: a field with fewer pairs is unavailable.
+  field_min_pairs: 20
+  # Section 5.5: groups need labelled units on this many seeds.
+  seed_spread_min_seeds: 3
+  seed_spread_family: pythia
+  # Q4: parents without a replicate stratum of their own take the value of another parent.
+  tau_tie_proxy:
+    SmolLM2-360M@main: SmolLM2-135M@main
+    Qwen3-0.6B-Base@main: SmolLM2-135M@main
+
+tables:
+  # T5 and T5b give a predicted block to each of these methods besides the
+  # full-coverage method with the lowest `loso` MAE (spec section 9.5). A method
+  # without a one-shot `d_c4` file on `heldout_seed` shows `no_method_output`.
+  # `gbdt:with_history` was the best method before the TabPFN `loso` files (build log, choices 90 and 97).
+  predicted_methods: ["gbdt:with_history", "forkcast:effects", "forkcast", "forkcast:effects:oneshot", "forkcast:oneshot"]

@@ -1,0 +1,63 @@
+# Split definitions for the synthetic fixture. Same language as configs/splits.yaml.
+# fakeia has seeds 1 and 2, sizes 10m and 20m, stages step100 and step200.
+# otherfam is the second family with one val unit.
+
+splits:
+  heldout_seed:
+    train: {family: fakeia, seed: 1}
+    score: {family: fakeia, seed: 2}
+    inner: parents
+
+  new_programs:
+    train: {split: train}
+    score: {family: fakeia, seed: 1, split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  new_programs_other:
+    train: {split: train}
+    score: {family: otherfam, split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  heldout_stage:
+    train: {family: fakeia, stage: step100}
+    score: {family: fakeia, stage: step200}
+    inner: parents
+
+  # Variant: the otherfam parent joins the training side.
+  heldout_stage_b:
+    train: [{family: fakeia, stage: step100}, {family: otherfam}]
+    score: {family: fakeia, stage: step200}
+    inner: parents
+
+  heldout_size:
+    train: {family: fakeia, size_label: 10m}
+    score: {family: fakeia, size_label: 20m}
+    inner: parents
+
+  new_family:
+    train: {family: fakeia}
+    score: {family: otherfam}
+    inner: parents
+
+folds:
+  loso:
+    inner: seeds
+    folds:
+      seed1:
+        train: [{family: fakeia, seed: {not_in: [1]}}, {family: {not_in: [fakeia]}}]
+        score: {family: fakeia, seed: 1}
+      seed2:
+        train: [{family: fakeia, seed: {not_in: [2]}}, {family: {not_in: [fakeia]}}]
+        score: {family: fakeia, seed: 2}
+
+sealed:
+  sealed_test_A:
+    train: {split: [train, val]}
+    score: {split: test_A}
+    inner: parents

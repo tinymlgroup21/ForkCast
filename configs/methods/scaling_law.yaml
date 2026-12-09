@@ -1,0 +1,2 @@
+# Method 5, scaling laws (spec section 6.5). No hyperparameters; the parameter
+# bounds and grids are fixed in the module.

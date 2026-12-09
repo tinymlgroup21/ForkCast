@@ -1,0 +1,6 @@
+Program
+Step 1: prune with sparsegpt to 50% unstructured
+Methods: SparseGPT prunes by an approximate second-order criterion and updates each row's remaining weights to compensate.
+Step 2: recover with LoRA rank 16 for 1 B
+Step 3: quantize weights with gptq to 4-bit, group 128, act-order
+Methods: GPTQ quantizes the columns one at a time and updates the columns not yet quantized to compensate, using second-order statistics of the inputs on calibration data.

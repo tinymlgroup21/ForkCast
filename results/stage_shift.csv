@@ -1,0 +1,76 @@
+"model","action","mean_4k","seeds_4k","mean_16k","seeds_16k","mean_64k","seeds_64k","mean_143k","seeds_143k"
+"Pythia-160M","continue pretraining for 1 B",-0.066,4,-0.040,5,-0.025,5,0.477,6
+"Pythia-160M","prune with magnitude to 2:4 semi-structured",0.984,3,2.080,3,3.108,4,4.980,6
+"Pythia-160M","prune with magnitude to 30% unstructured",0.040,5,0.185,4,0.555,2,1.227,6
+"Pythia-160M","prune with magnitude to 50% unstructured",0.306,4,1.334,2,2.623,5,3.872,4
+"Pythia-160M","prune with sparsegpt to 2:4 semi-structured",0.313,5,0.573,5,0.900,5,2.167,6
+"Pythia-160M","prune with sparsegpt to 30% unstructured",0.018,2,0.037,3,0.098,4,0.514,4
+"Pythia-160M","prune with sparsegpt to 50% unstructured",0.120,5,0.232,3,0.493,3,1.662,1
+"Pythia-160M","prune with wanda to 2:4 semi-structured",0.771,3,1.119,4,1.519,2,3.126,2
+"Pythia-160M","prune with wanda to 30% unstructured",0.032,3,0.046,5,0.075,3,0.411,2
+"Pythia-160M","prune with wanda to 50% unstructured",0.225,5,0.327,5,0.513,5,1.683,4
+"Pythia-160M","quantize weights with gptq to 4-bit, group 128, act-order",0.013,3,0.025,5,0.048,3,0.229,6
+"Pythia-160M","quantize weights with gptq to 6-bit, group 128, act-order",0.001,3,0.001,2,0.002,1,0.012,3
+"Pythia-160M","quantize weights with gptq to 8-bit, group 128, act-order",0.000,1,0.000,1,0.000,2,,0
+"Pythia-160M","quantize weights with rtn to 4-bit, group 128",0.027,4,0.062,4,0.105,4,0.470,5
+"Pythia-160M","quantize weights with rtn to 8-bit, group 128",0.000,2,0.000,1,0.000,3,0.002,2
+"Pythia-160M","recover with LoRA rank 16 for 0.5 B",-0.041,4,-0.028,3,-0.021,2,0.117,4
+"Pythia-160M","recover with LoRA rank 16 for 1 B",-0.045,4,-0.031,3,-0.024,5,0.096,5
+"Pythia-160M","recover with LoRA rank 32 for 0.5 B",-0.048,3,-0.030,4,-0.022,4,0.181,2
+"Pythia-160M","recover with LoRA rank 32 for 1 B",-0.051,1,-0.033,4,-0.026,3,0.134,3
+"Pythia-160M","recover with LoRA rank 8 for 0.5 B",-0.041,3,-0.026,2,-0.019,5,0.105,3
+"Pythia-160M","recover with LoRA rank 8 for 1 B",-0.042,3,-0.028,4,-0.021,3,0.081,3
+"Pythia-160M","recover with full fine-tuning at r=0.1 for 0.5 B",-0.058,3,-0.041,4,-0.036,3,0.084,4
+"Pythia-160M","recover with full fine-tuning at r=0.1 for 1 B",-0.067,5,-0.047,4,-0.041,5,0.058,6
+"Pythia-160M","recover with full fine-tuning at r=0.3 for 0.5 B",-0.058,4,-0.040,4,-0.029,5,0.254,3
+"Pythia-160M","recover with full fine-tuning at r=0.3 for 1 B",-0.069,5,-0.047,3,-0.035,4,0.170,4
+"Pythia-410M","continue pretraining for 1 B",-0.067,5,-0.037,5,-0.021,2,0.047,5
+"Pythia-410M","prune with magnitude to 2:4 semi-structured",0.946,3,1.980,4,3.132,3,4.089,4
+"Pythia-410M","prune with magnitude to 30% unstructured",0.027,2,0.089,3,0.348,2,0.751,6
+"Pythia-410M","prune with magnitude to 50% unstructured",0.219,3,0.819,2,2.476,4,3.245,6
+"Pythia-410M","prune with sparsegpt to 2:4 semi-structured",0.262,5,0.522,3,0.833,5,1.551,6
+"Pythia-410M","prune with sparsegpt to 30% unstructured",0.013,1,0.026,4,0.058,2,0.220,3
+"Pythia-410M","prune with sparsegpt to 50% unstructured",0.087,2,0.178,2,0.331,4,0.899,2
+"Pythia-410M","prune with wanda to 2:4 semi-structured",0.842,3,1.043,4,1.455,3,2.862,1
+"Pythia-410M","prune with wanda to 30% unstructured",0.024,4,0.035,4,0.059,3,0.377,4
+"Pythia-410M","prune with wanda to 50% unstructured",0.192,4,0.256,3,0.395,3,1.498,6
+"Pythia-410M","quantize weights with gptq to 4-bit, group 128, act-order",0.010,5,0.018,3,0.031,4,0.204,5
+"Pythia-410M","quantize weights with gptq to 6-bit, group 128, act-order",0.001,3,0.001,1,0.002,1,0.006,2
+"Pythia-410M","quantize weights with gptq to 8-bit, group 128, act-order",0.000,2,0.000,1,0.000,3,0.001,4
+"Pythia-410M","quantize weights with rtn to 4-bit, group 128",0.019,5,0.037,4,0.060,5,0.288,6
+"Pythia-410M","quantize weights with rtn to 8-bit, group 128",0.000,1,0.000,1,0.000,1,0.000,1
+"Pythia-410M","recover with LoRA rank 16 for 0.5 B",-0.039,3,-0.026,5,-0.022,3,0.001,3
+"Pythia-410M","recover with LoRA rank 16 for 1 B",-0.053,4,-0.030,4,-0.024,5,0.002,4
+"Pythia-410M","recover with LoRA rank 32 for 0.5 B",-0.042,2,-0.029,3,-0.024,3,0.007,3
+"Pythia-410M","recover with LoRA rank 32 for 1 B",-0.067,2,-0.032,3,-0.025,3,0.001,3
+"Pythia-410M","recover with LoRA rank 8 for 0.5 B",-0.044,4,-0.025,4,-0.021,3,0.006,2
+"Pythia-410M","recover with LoRA rank 8 for 1 B",-0.052,3,-0.027,4,-0.023,4,-0.001,2
+"Pythia-410M","recover with full fine-tuning at r=0.1 for 0.5 B",-0.067,3,-0.037,3,-0.031,1,-0.008,3
+"Pythia-410M","recover with full fine-tuning at r=0.1 for 1 B",-0.070,5,-0.042,5,-0.033,4,-0.013,6
+"Pythia-410M","recover with full fine-tuning at r=0.3 for 0.5 B",-0.067,3,-0.036,4,-0.024,2,0.018,4
+"Pythia-410M","recover with full fine-tuning at r=0.3 for 1 B",-0.063,4,-0.041,3,-0.028,5,0.026,2
+"Pythia-70M","continue pretraining for 1 B",-0.062,5,-0.047,5,-0.016,4,0.418,6
+"Pythia-70M","prune with magnitude to 2:4 semi-structured",1.159,2,1.736,3,2.884,4,4.916,5
+"Pythia-70M","prune with magnitude to 30% unstructured",0.070,3,0.197,3,0.802,3,1.192,6
+"Pythia-70M","prune with magnitude to 50% unstructured",0.479,3,1.197,4,2.684,3,4.012,6
+"Pythia-70M","prune with sparsegpt to 2:4 semi-structured",0.418,5,0.627,5,1.098,5,2.826,6
+"Pythia-70M","prune with sparsegpt to 30% unstructured",0.030,3,0.050,2,0.326,3,0.575,3
+"Pythia-70M","prune with sparsegpt to 50% unstructured",0.185,4,0.297,3,0.954,5,1.782,5
+"Pythia-70M","prune with wanda to 2:4 semi-structured",0.873,5,1.093,2,1.600,4,4.081,2
+"Pythia-70M","prune with wanda to 30% unstructured",0.048,2,0.071,2,0.115,3,0.212,3
+"Pythia-70M","prune with wanda to 50% unstructured",0.336,5,0.440,5,0.672,5,1.730,5
+"Pythia-70M","quantize weights with gptq to 4-bit, group 128, act-order",0.020,4,0.034,5,0.073,5,0.148,6
+"Pythia-70M","quantize weights with gptq to 6-bit, group 128, act-order",0.001,3,0.002,2,0.003,2,0.005,1
+"Pythia-70M","quantize weights with gptq to 8-bit, group 128, act-order",0.000,1,0.000,2,-0.000,1,0.000,3
+"Pythia-70M","quantize weights with rtn to 4-bit, group 128",0.042,5,0.089,5,0.170,4,0.373,6
+"Pythia-70M","quantize weights with rtn to 8-bit, group 128",0.000,1,0.000,1,0.000,1,0.003,1
+"Pythia-70M","recover with LoRA rank 16 for 0.5 B",-0.039,4,-0.030,5,0.062,4,0.474,2
+"Pythia-70M","recover with LoRA rank 16 for 1 B",-0.040,5,-0.032,5,0.022,5,0.292,4
+"Pythia-70M","recover with LoRA rank 32 for 0.5 B",-0.037,3,-0.033,4,0.016,4,0.542,2
+"Pythia-70M","recover with LoRA rank 32 for 1 B",-0.042,4,-0.030,1,0.010,3,0.387,3
+"Pythia-70M","recover with LoRA rank 8 for 0.5 B",-0.038,3,-0.028,4,0.023,2,0.358,3
+"Pythia-70M","recover with LoRA rank 8 for 1 B",-0.038,4,-0.033,2,0.094,1,0.420,4
+"Pythia-70M","recover with full fine-tuning at r=0.1 for 0.5 B",-0.057,3,-0.046,4,-0.037,5,0.422,3
+"Pythia-70M","recover with full fine-tuning at r=0.1 for 1 B",-0.064,5,-0.053,4,-0.043,3,0.163,4
+"Pythia-70M","recover with full fine-tuning at r=0.3 for 0.5 B",-0.056,5,-0.044,4,-0.018,4,0.413,1
+"Pythia-70M","recover with full fine-tuning at r=0.3 for 1 B",-0.067,4,-0.052,4,-0.029,3,0.338,2

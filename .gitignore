@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+reproduced/
+.DS_Store
+*.egg-info/
+/build/
+# data and outputs made by the tutorial
+/data/
+results/synthetic/
+/forecast.csv
+/state.json

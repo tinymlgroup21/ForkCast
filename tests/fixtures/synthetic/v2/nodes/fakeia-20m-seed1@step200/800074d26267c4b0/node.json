@@ -1,0 +1,25 @@
+{
+ "parent": "/fake/hf_cache/hub/models--FakeOrg--fakeia-20m-seed1/snapshots/0123abcd",
+ "action": {
+  "method": "sparsegpt",
+  "op": "prune",
+  "sparsity": "2:4"
+ },
+ "gpu_seconds": {
+  "load": 0.5,
+  "action": 2.0,
+  "save": 0.3,
+  "probe": 1.0,
+  "downstream": 50.0,
+  "nll_heldout_c4": 0.5,
+  "nll_heldout_fwe": 0.5,
+  "nll_heldout_wiki26": 0.5,
+  "nll_wikitext_val": 0.5
+ },
+ "check": {
+  "sparsity": 0.5,
+  "nm_ok": true
+ },
+ "stored_dtype": "float16",
+ "ckpt": "/fake/nodes_v2/fakeia-20m-seed1@step200/800074d26267c4b0/ckpt"
+}

@@ -1,0 +1,83 @@
+# Split definitions for label version v3. Same language as configs/splits.yaml.
+# Differences from v2: the Pythia stages 80k, 110k and 130k exist and join the
+# Q1 variant's training side; the new-family and new-programs-other score sides
+# are every non-Pythia family with labelled units, not only SmolLM2 and Qwen3.
+
+splits:
+  heldout_seed:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5]}
+    score: {family: pythia, seed: 6}
+    inner: parents
+
+  new_programs:
+    train: {split: train}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5], split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  new_programs_other:
+    train: {split: train}
+    score: {family: {not_in: [pythia]}, split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  heldout_stage:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: [step4000, step16000, step64000]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: step143000}
+    inner: parents
+
+  heldout_stage_b:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: [step4000, step16000, step64000, step80000, step100000, step110000, step120000, step130000]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: step143000}
+    inner: parents
+
+  heldout_size:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], size_label: [70m, 160m]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], size_label: 410m}
+    inner: parents
+
+  new_family:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6]}
+    score: {family: {not_in: [pythia]}}
+    inner: parents
+
+folds:
+  loso:
+    inner: seeds
+    folds:
+      seed1:
+        train: [{family: pythia, seed: {not_in: [1]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 1}
+      seed2:
+        train: [{family: pythia, seed: {not_in: [2]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 2}
+      seed3:
+        train: [{family: pythia, seed: {not_in: [3]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 3}
+      seed4:
+        train: [{family: pythia, seed: {not_in: [4]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 4}
+      seed5:
+        train: [{family: pythia, seed: {not_in: [5]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 5}
+      seed6:
+        train: [{family: pythia, seed: {not_in: [6]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 6}
+
+sealed:
+  sealed_test_A:
+    train: {split: [train, val]}
+    score: {split: test_A}
+    inner: parents
+  sealed_test_B:
+    train: {split: [train, val]}
+    score: {split: test_B}
+    inner: parents
+  sealed_test_E:
+    train: {split: [train, val]}
+    score: {split: test_E}
+    inner: parents

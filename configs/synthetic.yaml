@@ -1,0 +1,47 @@
+# A synthetic dataset, written to data/synthetic by `python tests/fixtures/make_synthetic.py data/synthetic`:
+# a few made-up parents and programs with the layout of the real dataset, for the CPU tutorial
+# (docs/tutorial_dataset.md, step 4). Its numbers mean nothing. Results go to results/synthetic.
+
+results_root: results/synthetic
+seed: 0
+data:
+  root: data/synthetic
+  sealed_root: data/synthetic/sealed
+labels:
+  version: v2
+registry:
+  expected_counts: null
+  allow_count_drift: true
+splits:
+  config: tests/fixtures/splits_synthetic.yaml
+noise:
+  triple_draws: 500
+  bootstrap_resamples: 100
+methods:
+  gbdt:
+    grid:
+    - num_leaves: 7
+      learning_rate: 0.1
+      min_child_samples: 5
+      lambda_l2: 0
+    max_rounds: 60
+    early_stopping: 10
+history:
+  schedules:
+    fakeia:
+      tokens_per_step: 1000
+      total_steps: 200
+      warmup_steps: 10
+      min_lr_ratio: 0.1
+  eta0:
+  - family: fakeia
+    params_nominal: 10000000.0
+    eta0: 0.001
+    source: published
+  - family: fakeia
+    params_nominal: 20000000.0
+    eta0: 0.0005
+    source: published
+  - family: otherfam
+    eta0: 0.002
+    source: published

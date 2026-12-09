@@ -1,0 +1,109 @@
+# Label version v3 on the five held-out views of the team's single-action table
+# (results/single_action.md, 27 Nov 2026). Same data and labels as configs/v3.yaml;
+# only the splits differ: configs/splits_single_action.yaml scores the exact unit
+# lists of results/single_action_predictions.csv, so that the few-shot LLM and
+# the scaling-law rows land on the same units as the team's methods.
+#
+# Those lists contain magnitude-pruning units, which the spec's splits leave out
+# (section 4, first paragraph). `splits.include_magnitude` keeps them for these
+# splits only; the spec's splits in configs/v3.yaml are not affected. No count
+# comparison: the unit table is the v3 one (same hash) and the split counts are
+# the team's.
+
+results_root: results/v3_single_action
+seed: 0
+
+data:
+  root: data/forkcast_db_v3
+  sealed_root: data/forkcast_db_sealed
+
+labels:
+  version: v3
+
+registry:
+  allow_hash_mismatch: false
+  allow_count_drift: false
+  expected_counts: null
+
+sealed:
+  unseal: false
+
+include_cpt: false
+
+splits:
+  config: configs/splits_single_action.yaml
+  include_magnitude: true
+
+methods:
+  fewshot_llm:
+    # Every unit of the lists gets a prompt, the cpt units included.
+    main_units_only: false
+
+history:
+  published_totals: false
+  published_total_tokens:
+    SmolLM2-135M@main: 2.0e12
+    SmolLM2-360M@main: 4.0e12
+    Qwen3-0.6B-Base@main: 3.6e13
+  schedules:
+    pythia:
+      tokens_per_step: 2097152
+      total_steps: 143000
+      warmup_steps: 1430
+      min_lr_ratio: 0.1
+  eta0:
+    - {family: pythia, params_nominal: 7.0e7, eta0: 1.0e-3, source: published}
+    - {family: pythia, params_nominal: 1.62e8, eta0: 6.0e-4, source: published}
+    - {family: pythia, params_nominal: 4.05e8, eta0: 3.0e-4, source: published}
+    - {family: pythia, params_nominal: 1.41e9, eta0: 2.0e-4, source: published}
+    - {family: pythia, params_nominal: 2.78e9, eta0: 1.6e-4, source: published}
+    - {family: smollm2, params_nominal: 1.35e8, eta0: 3.0e-3, source: published}
+    - {family: smollm2, params_nominal: 3.62e8, eta0: 3.0e-3, source: published}
+    - {family: smollm2, params_nominal: 1.71e9, eta0: 5.0e-4, source: published}
+    - {family: qwen3, params_nominal: 6.0e8, eta0: 3.093717666268823e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: qwen3, params_nominal: 1.7e9, eta0: 1.8e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: qwen3, params_nominal: 4.02e9, eta0: 1.2e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: qwen3, params_nominal: 8.19e9, eta0: 8.4e-5, source: "assumed: Pythia size-LR relation"}
+    - {family: qwen3, params_nominal: 1.48e10, eta0: 6.2e-5, source: "assumed: Pythia size-LR relation"}
+    # qwen25, gemma3 and llmjp: the values node.json records (option A, full
+    # precision), so that the eta0 check of the v3 build reports zero mismatches.
+    - {family: qwen25, params_nominal: 4.94e8, eta0: 3.408191425048098e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: qwen25, params_nominal: 1.54e9, eta0: 1.9347046747351926e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: gemma3, params_nominal: 2.68e8, eta0: 4.6215629464313267e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: gemma3, params_nominal: 1.0e9, eta0: 2.39883291901949e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: llmjp, params_nominal: 1.52e8, eta0: 6.129737733200614e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: llmjp, params_nominal: 4.47e8, eta0: 3.582175452500734e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: llmjp, params_nominal: 9.9e8, eta0: 2.4108693355231393e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: llmjp, params_nominal: 1.87e9, eta0: 1.7563977817749846e-4, source: "assumed: Pythia size-LR relation"}
+    - {family: tinyllama, eta0: 4.0e-4, source: published}
+    - {family: olmo1, eta0: 4.0e-4, source: published}
+    - {family: olmo2, stage: stage1, eta0: 4.0e-4, source: published}
+    - {family: olmo2, stage: final, eta0: 7.4487e-5, source: published}
+    - {family: olmo3, params_nominal: 7.3e9, stage: stage1, eta0: 3.0e-4, source: published}
+    - {family: olmo3, params_nominal: 7.3e9, eta0: 2.074e-4, source: published}
+    - {family: olmo3, params_nominal: 3.22e10, stage: stage1, eta0: 6.0e-4, source: published}
+    - {family: olmo3, params_nominal: 3.22e10, eta0: 2.071e-4, source: published}
+    - {family: pleias, params_nominal: 3.53e8, eta0: 3.0e-3, source: published}
+    - {family: pleias, params_nominal: 1.2e9, eta0: 1.0e-3, source: published}
+    - {family: opt, params_nominal: 1.25e8, eta0: 6.0e-4, source: published}
+    - {family: opt, params_nominal: 3.5e8, eta0: 3.0e-4, source: published}
+    - {family: opt, params_nominal: 1.3e9, eta0: 2.0e-4, source: published}
+    - {family: bloom, params_nominal: 5.6e8, eta0: 3.0e-4, source: published}
+    - {family: bloom, params_nominal: 1.1e9, eta0: 2.5e-4, source: published}
+    - {family: bloom, params_nominal: 1.7e9, eta0: 2.0e-4, source: published}
+    - {family: datadecide, params_nominal: 1.5e8, eta0: 4.2e-3, source: published}
+    - {family: datadecide, params_nominal: 5.3e8, eta0: 2.8e-3, source: published}
+    - {family: datadecide, params_nominal: 1.0e9, eta0: 2.1e-3, source: published}
+
+intervals:
+  conformal: false
+
+noise:
+  min_pairs_stratum: 10
+  bootstrap_resamples: 2000
+  triple_draws: 20000
+  field_min_pairs: 20
+  seed_spread_min_seeds: 3
+  seed_spread_family: pythia
+  tau_tie_proxy:
+    SmolLM2-360M@main: SmolLM2-135M@main

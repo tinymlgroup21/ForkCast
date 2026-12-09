@@ -1,0 +1,647 @@
+# Label version v3: the counts of the first checked v3 build (27 Nov 2026),
+# in the structure of configs/expected_counts.yaml (v2). The build of the unit
+# and transition tables fails when any count differs (registry.allow_count_drift).
+# Keys match results/v3/data/build_report.json under "counts", the split
+# counts results/v3/data/splits_report.json, the noise numbers (four decimals)
+# results/v3/noise/noise_floor.json and tau_tie.csv, and the regression numbers
+# results/v3/predictions/heldout_seed/*/all.csv (scripts/verify_counts.py).
+# `reference` replaces the spec's v2 reference numbers (Appendix A.3 and A.5)
+# for the verifier: label statistics to four decimals, GPU seconds to two.
+# tau_tie_c4 lists the Pythia size x stage strata and the parents with their
+# own stratum or a proxy; every other parent uses the global value.
+
+counts:
+  parents_in_parents_json: 354
+  units_by_split:
+    test_A: 2221
+    test_B: 4542
+    test_C: 1630
+    test_D: 215
+    test_E: 3180
+    test_F: 5142
+    total: 29894
+    train: 10242
+    val: 2722
+  nodes_total: 40266
+  nodes_visible: 18681
+  parents_with_folder: 322
+  units_on_folder_parents_by_split:
+    test_A: 1755
+    test_B: 4488
+    test_C: 969
+    test_E: 2850
+    test_F: 4426
+    total: 25358
+    train: 8380
+    val: 2490
+  registered_nodes_on_folder_parents: 34126
+  registered_nodes_on_folder_parents_visible: 15684
+  registered_nodes_on_folder_parents_visible_with_folder: 15684
+  folders_total: 20781
+  folders_root: 322
+  folders_node: 15684
+  folders_replicate: 4775
+  folders_with_state: 16718
+  folders_with_state_root: 322
+  folders_with_state_node_or_replicate: 16396
+  quantized_folders_without_state: 4063
+  folders_with_downstream: 14413
+  folders_with_downstream_root: 322
+  folders_with_downstream_endpoint: 10870
+  folders_with_downstream_replicate: 3221
+  internal_node_folders_not_endpoint: 4814
+  parents_with_train_or_val_units: 220
+  labelled_train_val: 10870
+  labelled_train: 8380
+  labelled_val: 2490
+  unlabelled_train_val: 0
+  unlabelled_train_val_with_magnitude: 0
+  sealed_nodes_with_folder: 0
+  sealed_nodes_with_folder_test_A_endpoints: 0
+  sealed_replicate_twins: 0
+  labelled_units_through_sealed: 565
+  labelled_units_through_sealed_train: 499
+  labelled_units_through_sealed_val: 66
+  replicate_parents: 64
+  replicate_pairs_usable: 4775
+  labelled_by_length:
+    "1": 3543
+    "2": 3914
+    "3": 2393
+    "4": 1020
+  labelled_by_last_op:
+    prune: 2573
+    quant: 4519
+    train: 3778
+  labelled_by_last_method:
+    cpt: 220
+    ft: 1358
+    gptq: 2952
+    lora: 2200
+    magnitude: 930
+    rtn: 1567
+    sparsegpt: 724
+    wanda: 919
+  labelled_by_seed:
+    "1":
+      train: 1276
+      val: 127
+    "2":
+      train: 1103
+      val: 114
+    "3":
+      train: 1143
+      val: 113
+    "4":
+      train: 1115
+      val: 114
+    "5":
+      train: 1151
+      val: 107
+    "6":
+      train: 0
+      val: 1461
+    non_pythia:
+      train: 2592
+      val: 454
+  labelled_by_stage_pythia:
+    step100000: 839
+    step110000: 843
+    step120000: 852
+    step130000: 850
+    step143000: 1059
+    step16000: 850
+    step4000: 837
+    step64000: 846
+    step80000: 848
+  labelled_by_size_pythia:
+    160m: 2550
+    410m: 2744
+    70m: 2530
+  labelled_non_pythia_by_parent:
+    DataDecide-c4-150M@step38157-seed-default: 46
+    DataDecide-c4-1B@step69369-seed-default: 46
+    DataDecide-c4-1B@step69369-seed-large-aux-2: 53
+    DataDecide-c4-530M@step57776-seed-default: 48
+    DataDecide-dolma1_7-150M@step38157-seed-default: 48
+    DataDecide-dolma1_7-1B@step17500-seed-default: 40
+    DataDecide-dolma1_7-1B@step35000-seed-default: 49
+    DataDecide-dolma1_7-1B@step52500-seed-default: 44
+    DataDecide-dolma1_7-1B@step69369-seed-default: 50
+    DataDecide-dolma1_7-1B@step69369-seed-large-aux-2: 53
+    DataDecide-dolma1_7-530M@step57776-seed-default: 47
+    DataDecide-fineweb-edu-150M@step38157-seed-default: 45
+    DataDecide-fineweb-edu-1B@step69369-seed-default: 46
+    DataDecide-fineweb-edu-1B@step69369-seed-large-aux-2: 55
+    DataDecide-fineweb-edu-530M@step57776-seed-default: 42
+    OLMo-1B-hf@main: 43
+    OLMo-1B-hf@step117850-tokens494B: 48
+    OLMo-1B-hf@step370000-tokens1551B: 42
+    OLMo-1B-hf@step40000-tokens167B: 47
+    Pleias-1.2b-Preview@main: 44
+    Pleias-350m-Preview@main: 46
+    Qwen2.5-0.5B@main: 48
+    Qwen2.5-1.5B@main: 46
+    Qwen3-0.6B-Base@main: 235
+    SmolLM2-1.7B-intermediate-checkpoints@step-3125000: 50
+    SmolLM2-1.7B-intermediate-checkpoints@step-5125000: 46
+    SmolLM2-1.7B-intermediate-checkpoints@step-625000: 49
+    SmolLM2-1.7B@main: 45
+    SmolLM2-135M-intermediate-checkpoints@step-1200000: 45
+    SmolLM2-135M-intermediate-checkpoints@step-1920000: 47
+    SmolLM2-135M-intermediate-checkpoints@step-240000: 45
+    SmolLM2-135M@main: 45
+    SmolLM2-360M-intermediate-checkpoints@step-1600000: 49
+    SmolLM2-360M-intermediate-checkpoints@step-2560000: 48
+    SmolLM2-360M-intermediate-checkpoints@step-320000: 42
+    SmolLM2-360M@main: 230
+    TinyLlama-1.1B-intermediate-step-1431k-3T@main: 50
+    TinyLlama-1.1B-intermediate-step-480k-1T@main: 45
+    TinyLlama-1.1B-intermediate-step-955k-token-2T@main: 47
+    TinyLlama-1.1B-step-50K-105b@main: 48
+    bloom-1b1-intermediate@global_step100000: 42
+    bloom-1b1-intermediate@global_step300000: 48
+    bloom-1b1@main: 45
+    bloom-1b7-intermediate@global_step100000: 48
+    bloom-1b7-intermediate@global_step300000: 45
+    bloom-1b7@main: 47
+    bloom-560m-intermediate@global_step100000: 45
+    bloom-560m-intermediate@global_step300000: 46
+    bloom-560m@main: 44
+    gemma-3-1b-pt@main: 47
+    gemma-3-270m@main: 45
+    llm-jp-3-1.8b@main: 40
+    llm-jp-3-150m@main: 42
+    llm-jp-3-440m@main: 44
+    llm-jp-3-980m@main: 41
+    opt-1.3b@main: 45
+    opt-125m@main: 46
+    opt-350m@main: 44
+  labelled_with_cpt: 855
+  labelled_cpt_endpoint: 220
+  labelled_cpt_continue: 635
+  swapped_pairs: 110
+  swapped_pairs_parents: 51
+  swapped_pairs_by_kind:
+    prune_ft: 37
+    prune_lora: 68
+    three_action: 5
+  sibling_triples:
+    prune_quant: 411
+    prune_train: 611
+    train_prune: 421
+    train_quant: 393
+    with_cpt: 335
+    with_cpt_train_prune: 291
+    with_cpt_train_quant: 44
+  candidate_sets_with_cpt:
+    sets: 2797
+    size_hist:
+      "1": 772
+      "2": 469
+      "3": 386
+      "4": 220
+      "5": 201
+      "6": 209
+      "7": 173
+      "8": 140
+      "9+": 227
+    median: 3.0
+    sets_ge3: 1556
+    units_in_sets_ge3: 9160
+  candidate_sets_main:
+    sets: 2754
+    size_hist:
+      "1": 780
+      "2": 464
+      "3": 380
+      "4": 260
+      "5": 247
+      "6": 211
+      "7": 164
+      "8": 100
+      "9+": 148
+    median: 3.0
+    sets_ge3: 1510
+    units_in_sets_ge3: 8307
+  distinct_targets: 16
+  anchor_units: 2640
+  anchor_units_train: 2280
+  anchor_units_val: 360
+  anchor_programs: 12
+  main_units_per_split:
+    heldout_seed: 1003
+    new_programs: 355
+    new_programs_other: 321
+    heldout_stage: 726
+    heldout_size: 1863
+    new_family: 2075
+splits:
+  heldout_seed:
+    all:
+      train_units: 4766
+      score_parents: 27
+      score_units: 1080
+      cpt_units: 77
+      main_units: 1003
+      sets_ge3: 166
+      units_in_sets_ge3: 781
+  new_programs:
+    all:
+      train_units: 6340
+      score_parents: 131
+      score_units: 368
+      cpt_units: 13
+      main_units: 355
+      sets_ge3: 4
+      units_in_sets_ge3: 13
+      main_parents: 130
+      main_parents_single_unit: 36
+      strata:
+        new: 60
+        seen: 295
+      strata_parents:
+        new: 48
+        seen: 123
+  new_programs_other:
+    all:
+      train_units: 6340
+      score_parents: 55
+      score_units: 336
+      cpt_units: 15
+      main_units: 321
+      sets_ge3: 29
+      units_in_sets_ge3: 129
+  heldout_stage:
+    all:
+      train_units: 1895
+      score_parents: 18
+      score_units: 789
+      cpt_units: 63
+      main_units: 726
+      sets_ge3: 105
+      units_in_sets_ge3: 581
+  heldout_stage_b:
+    all:
+      train_units: 5057
+      score_parents: 18
+      score_units: 789
+      cpt_units: 63
+      main_units: 726
+      sets_ge3: 105
+      units_in_sets_ge3: 581
+  heldout_size:
+    all:
+      train_units: 3811
+      score_parents: 54
+      score_units: 2035
+      cpt_units: 172
+      main_units: 1863
+      sets_ge3: 308
+      units_in_sets_ge3: 1430
+  new_family:
+    all:
+      train_units: 5846
+      score_parents: 58
+      score_units: 2278
+      cpt_units: 203
+      main_units: 2075
+      sets_ge3: 331
+      units_in_sets_ge3: 1642
+  loso:
+    seed1:
+      score_units: 1049
+      score_parents: 27
+    seed2:
+      score_units: 905
+      score_parents: 27
+    seed3:
+      score_units: 937
+      score_parents: 27
+    seed4:
+      score_units: 927
+      score_parents: 27
+    seed5:
+      score_units: 948
+      score_parents: 27
+    seed6:
+      score_units: 1080
+      score_parents: 27
+noise:
+  pairs: 4775
+  pooled_mean: 0.0213
+  pooled_median: 0.0029
+  nf_sd: 0.0482
+  per_parent_mean: 0.0214
+  by_stage_pooled:
+    final: 0.0194
+    step100000: 0.0225
+    step110000: 0.0251
+    step120000: 0.0389
+    step130000: 0.0414
+    step143000: 0.0358
+    step1431000: 0.0055
+    step16000: 0.0034
+    step4000: 0.0015
+    step64000: 0.0082
+    step80000: 0.0108
+  by_last_op_pooled:
+    prune: 0.0377
+    quant: 0.0179
+    train: 0.0117
+  other_sets_pooled:
+    fwe: 0.0198
+    wiki26: 0.025
+    wikitext: 0.0325
+  tau_tie_c4:
+    OLMo-1B-hf@main: 0.0039
+    Pleias-1.2b-Preview@main: 0.0039
+    Pleias-350m-Preview@main: 0.0159
+    Qwen2.5-0.5B@main: 0.0154
+    Qwen3-0.6B-Base@main: 0.0258
+    SmolLM2-135M@main: 0.0183
+    SmolLM2-360M@main: 0.0183
+    TimeCapsuleLLM-London-1800-1875-v2-1.2B@main: 0.0039
+    TinyLlama-1.1B-intermediate-step-1431k-3T@main: 0.0055
+    bloom-560m@main: 0.0029
+    gemma-3-270m@main: 0.021
+    llm-jp-3-150m@main: 0.0417
+    opt-125m@main: 0.005
+    160m:
+      step100000: 0.0242
+      step110000: 0.0218
+      step120000: 0.0518
+      step130000: 0.0653
+      step143000: 0.0545
+      step16000: 0.0047
+      step4000: 0.0017
+      step64000: 0.0062
+      step80000: 0.0083
+    410m:
+      step100000: 0.0076
+      step110000: 0.009
+      step120000: 0.0116
+      step130000: 0.0118
+      step143000: 0.0138
+      step16000: 0.0038
+      step4000: 0.0013
+      step64000: 0.0077
+      step80000: 0.0048
+    70m:
+      step100000: 0.0388
+      step110000: 0.0441
+      step120000: 0.0522
+      step130000: 0.0479
+      step143000: 0.0807
+      step16000: 0.0023
+      step4000: 0.0014
+      step64000: 0.0104
+      step80000: 0.0196
+reference:
+  d_c4:
+    max: 16.1869
+    mean: 0.616
+    median: 0.2463
+    min: -0.1295
+    p10: -0.0105
+    p90: 1.6067
+    share_above_zero: 0.8779
+    top10_share_of_total: 0.5026
+    top10_units: 1087
+  d_c4_se:
+    mean: 0.0135
+    median: 0.0041
+    p10: 0.0008
+    p90: 0.0206
+  d_c4_by_last_op:
+    prune:
+      mean: 1.2492
+      median: 0.7645
+    quant:
+      mean: 0.5585
+      median: 0.218
+    train:
+      mean: 0.2537
+      median: 0.1195
+  gpu_seconds_median_by_size:
+    125m:
+      cpt: 1044.9
+      ft: 1040.6
+      gptq: 13.8
+      lora: 1194.1
+      rtn: 0.2
+      sparsegpt: 11.6
+      wanda: 3.05
+    135m:
+      cpt: 2069.7
+      ft: 1521.4
+      gptq: 52.0
+      lora: 1995.45
+      rtn: 0.3
+      sparsegpt: 25.1
+      wanda: 10.5
+    150m:
+      cpt: 887.3
+      ft: 1432.9
+      gptq: 19.1
+      lora: 1032.6
+      rtn: 0.2
+      sparsegpt: 13.3
+      wanda: 4.35
+    152m:
+      cpt: 719.1
+      ft: 1340.1
+      gptq: 55.6
+      lora: 1337.7
+      rtn: 0.2
+      sparsegpt: 8.3
+      wanda: 3.9
+    160m:
+      cpt: 1207.45
+      ft: 1202.7
+      gptq: 21.0
+      lora: 1307.6
+      rtn: 0.2
+      sparsegpt: 10.0
+      wanda: 3.7
+    1b0:
+      cpt: 3336.45
+      ft: 3325.4
+      gptq: 78.3
+      lora: 3470.8
+      rtn: 0.5
+      sparsegpt: 69.5
+      wanda: 27.1
+    1b1:
+      cpt: 3380.1
+      ft: 3364.15
+      gptq: 91.6
+      lora: 3571.4
+      rtn: 0.55
+      sparsegpt: 74.7
+      wanda: 36.1
+    1b2:
+      cpt: 3118.2
+      ft: 3115.3
+      gptq: 91.85
+      lora: 3304.15
+      rtn: 0.5
+      sparsegpt: 71.7
+      wanda: 27.4
+    1b3:
+      cpt: 3027.0
+      ft: 3060.65
+      gptq: 100.7
+      lora: 3139.1
+      rtn: 0.6
+      sparsegpt: 84.3
+      wanda: 30.4
+    1b5:
+      cpt: 4391.1
+      ft: 4323.2
+      gptq: 122.3
+      lora: 4674.0
+      rtn: 0.7
+      sparsegpt: 99.7
+      wanda: 39.0
+    1b7:
+      cpt: 4999.2
+      ft: 4935.4
+      gptq: 117.3
+      lora: 5215.3
+      rtn: 0.7
+      sparsegpt: 96.2
+      wanda: 40.6
+    1b9:
+      cpt: 4828.1
+      ft: 4812.8
+      gptq: 106.6
+      lora: 4989.0
+      rtn: 0.6
+      sparsegpt: 86.4
+      wanda: 36.75
+    268m:
+      cpt: 3804.9
+      ft: 3794.4
+      gptq: 19.65
+      lora: 4096.35
+      rtn: 0.3
+      sparsegpt: 16.7
+      wanda: 5.8
+    350m:
+      cpt: 1126.5
+      ft: 1180.8
+      gptq: 39.25
+      lora: 1327.0
+      rtn: 0.4
+      sparsegpt: 33.3
+      wanda: 15.8
+    353m:
+      cpt: 1917.6
+      ft: 1838.65
+      gptq: 52.2
+      lora: 2260.4
+      rtn: 0.4
+      sparsegpt: 39.0
+      wanda: 15.8
+    360m:
+      cpt: 2162.8
+      ft: 2675.1
+      gptq: 95.4
+      lora: 2816.7
+      rtn: 0.4
+      sparsegpt: 48.2
+      wanda: 22.2
+    410m:
+      cpt: 1521.25
+      ft: 2139.1
+      gptq: 60.8
+      lora: 2378.9
+      rtn: 0.3
+      sparsegpt: 30.0
+      wanda: 11.1
+    447m:
+      cpt: 1599.2
+      ft: 1454.0
+      gptq: 45.75
+      lora: 1619.6
+      rtn: 0.3
+      sparsegpt: 28.4
+      wanda: 8.8
+    494m:
+      cpt: 2111.9
+      ft: 1951.3
+      gptq: 61.1
+      lora: 2824.75
+      rtn: 0.4
+      sparsegpt: 43.1
+      wanda: 19.2
+    530m:
+      cpt: 2327.9
+      ft: 3023.1
+      gptq: 82.55
+      lora: 3230.0
+      rtn: 0.4
+      sparsegpt: 42.7
+      wanda: 16.85
+    560m:
+      cpt: 6364.0
+      ft: 6361.15
+      gptq: 39.2
+      lora: 6448.2
+      rtn: 0.3
+      sparsegpt: 31.9
+      wanda: 15.5
+    600m:
+      cpt: 4661.2
+      ft: 3529.0
+      gptq: 69.8
+      lora: 3748.1
+      rtn: 0.4
+      sparsegpt: 54.7
+      wanda: 27.5
+    70m:
+      cpt: 319.4
+      ft: 324.05
+      gptq: 4.05
+      lora: 341.4
+      rtn: 0.2
+      sparsegpt: 3.2
+      wanda: 1.2
+    990m:
+      cpt: 2864.5
+      ft: 2801.8
+      gptq: 95.3
+      lora: 3004.2
+      rtn: 0.4
+      sparsegpt: 76.7
+      wanda: 18.7
+heldout_seed_regression:
+  parent_copy:
+    all:
+      per_parent: 0.4211
+      pooled: 0.4211
+      covered: 1080
+    main:
+      per_parent: 0.4253
+      covered: 1003
+  program_mean:
+    all:
+      per_parent: 0.2345
+      pooled: 0.2353
+      covered: 898
+    main:
+      per_parent: 0.2392
+      covered: 834
+  lookup:
+    all:
+      per_parent: 0.0736
+      pooled: 0.0747
+      covered: 595
+    main:
+      per_parent: 0.0757
+      covered: 539
+  action_mean:
+    all:
+      per_parent: 0.3143
+      covered: 1080

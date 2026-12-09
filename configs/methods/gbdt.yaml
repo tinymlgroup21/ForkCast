@@ -1,0 +1,12 @@
+# Method 4, gradient-boosted trees (spec section 6.4).
+backend: lightgbm          # lightgbm or sklearn
+max_rounds: 2000
+early_stopping: 50
+# Spec section 6.4 fixes num_threads at 8. With deterministic true LightGBM
+# builds the same trees for any thread count (verified byte for byte on the
+# fixture and on heldout_seed, build log item 32). One thread is three times
+# faster on this data, and the folds run as parallel processes instead.
+num_threads: 1
+full_state: false          # 90 full-state targets (step 7)
+one_step: false            # one-step models for rollout and last step (step 6)
+# grid: the 24 combinations of spec section 6.4 unless overridden here.

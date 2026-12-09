@@ -1,0 +1,40 @@
+The footbridge at the edge of the old mill town was rebuilt in the spring, after the winter floods had loosened two of its wooden piers. The town council could not afford a steel truss, so the engineers chose a simple design: four concrete footings poured on the gravel banks, two laminated timber beams spanning thirty-one metres, and a deck of larch boards laid with small gaps so that rain would drain through. Before any concrete was poured, a surveyor walked the riverbed at low water with a long pole, marking every place where the gravel gave way to clay. Clay holds water and swells, and a footing set on swelling clay will slowly tilt. The crew dug past it until they reached the firm layer beneath, which on the eastern bank lay almost two metres down. Lifting the beams into place took a single afternoon. A rented crane stood on the western bank, its outriggers resting on steel plates so that the wet ground would not sink under the load, and a foreman with a radio talked the operator through each small movement. Children from the primary school watched from the hill and cheered when the second beam settled onto its bearings. The handrails came last. The council had asked for something plain, but a local carpenter offered to carve the names of the families who had paid for the first bridge, more than a century earlier, into the oak posts at either end. Nobody objected. When the bridge opened in June, an old woman crossed it first, slowly, touching each carved name with her gloved hand, and then she turned around and crossed it again.
+=====
+A loaf of plain bread needs only four things: flour, water, salt and yeast. Mix five hundred grams of strong white flour with ten grams of salt and seven grams of dried yeast, keeping the salt and the yeast on opposite sides of the bowl at first, because salt that touches yeast directly can slow it down. Pour in about three hundred and twenty millilitres of lukewarm water and stir until a shaggy dough forms. Then knead it on a lightly floured table for ten minutes. At the start the dough tears easily, but as you fold and push it, the proteins in the flour link together into long elastic strands called gluten, and the dough becomes smooth and springy. A good test is to stretch a small piece between your fingers until it is thin enough to let light through without breaking. Leave the dough in a covered bowl somewhere warm for an hour or so. During this time the yeast eats the simple sugars in the flour and releases carbon dioxide, which the gluten traps in thousands of tiny pockets, so the dough roughly doubles in size. Knock it back gently, shape it into a tight ball or an oblong, and let it rise a second time on a tray. Just before baking, slash the top with a sharp knife so that the loaf can expand evenly in the oven instead of splitting at a weak point on its side. Bake it at two hundred and twenty degrees for about thirty minutes. The crust darkens because sugars and proteins react at high heat. Tap the bottom of the loaf: if it sounds hollow, it is done. Let it cool on a rack before cutting, or the inside will be gummy.
+=====
+Twice a day, on most coasts, the sea climbs the beach and then slips back again. The main cause is the Moon. Its gravity pulls a little harder on the side of the Earth that faces it than on the Earth's centre, and a little less on the far side, so the oceans are stretched into two gentle bulges, one under the Moon and one on the opposite side of the planet. As the Earth turns, a given harbour passes through both bulges, which is why there are usually two high tides and two low tides in a little more than a day. The extra fifty minutes or so come from the Moon itself moving along its orbit in the same direction as the Earth spins, so the Earth must turn slightly further each day to catch up with it. The Sun raises tides too, but they are less than half as strong, because the Sun, although far more massive, is very much farther away, and the stretching effect falls off with the cube of the distance. When the Sun and Moon line up, at new moon and full moon, their effects add together and produce spring tides, with especially high highs and low lows. When they pull at right angles, during the quarter moons, the result is the weaker neap tides. Real coastlines complicate this simple picture enormously. The shape of a bay, the depth of the water and the width of the continental shelf can amplify or damp the tide, delay it by hours, or even produce a single tide per day. In a few narrow inlets the difference between high and low water exceeds fifteen metres, while some enclosed seas barely notice the Moon at all.
+=====
+def running_median(values, window):
+    """Return the median of every window of `window` consecutive numbers in `values`.
+
+    The function keeps the current window sorted, so each step costs one search to insert the new
+    number and one search to remove the number that leaves the window. For a window of length w
+    this is O(log w) to find the position plus O(w) to shift the list, which is fast enough for
+    windows of a few thousand items.
+    """
+    import bisect
+
+    if window < 1:
+        raise ValueError("window must be at least 1")
+    if window > len(values):
+        return []
+    current = sorted(values[:window])
+    medians = []
+    for i in range(window, len(values) + 1):
+        mid = window // 2
+        if window % 2 == 1:
+            medians.append(current[mid])
+        else:
+            medians.append((current[mid - 1] + current[mid]) / 2)
+        if i == len(values):
+            break
+        leaving = values[i - window]
+        del current[bisect.bisect_left(current, leaving)]
+        bisect.insort(current, values[i])
+    return medians
+
+
+if __name__ == "__main__":
+    readings = [12, 15, 11, 19, 30, 14, 13, 16, 18, 21, 17, 10]
+    print(running_median(readings, 3))  # medians of each window of three readings
+    print(running_median(readings, 4))  # an even window averages the two middle values

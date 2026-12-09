@@ -1,0 +1,12 @@
+{
+ "parents": 9,
+ "units": 162,
+ "nodes": 171,
+ "visible_nodes": 153,
+ "units_by_split": {
+  "test_A": 9,
+  "test_E": 9,
+  "train": 75,
+  "val": 69
+ }
+}

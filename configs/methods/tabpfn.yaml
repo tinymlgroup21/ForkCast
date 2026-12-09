@@ -1,0 +1,7 @@
+# Method 6, TabPFN (spec section 6.6). Runs on the GPU target; the package is
+# not installed in the local forkworld environment.
+#   pip install tabpfn==10.3.0 torch   (into forkworld on the target)
+device: auto                   # cuda when available, else cpu
+n_estimators_grid: [4, 8]
+model_path: tabpfn-v2-regressor.ckpt
+full_state: false

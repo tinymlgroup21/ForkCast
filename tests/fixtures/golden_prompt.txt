@@ -1,0 +1,122 @@
+System: You predict how a program of compression and recovery actions changes the held-out next-token loss of a language model checkpoint. Effects are in nats per token, positive means worse. Answer with one JSON object and nothing else.
+
+Model card:
+  family: gpt_neox
+  params: 10123456
+  layers: 2
+  width: 64
+  heads: 4
+  kv_heads: 4
+  mlp_type: gelu-plain
+  vocab: 1000
+
+Parent checkpoint:
+  family: fakeia
+  size: 10m
+  stage: step100
+  root NLL on C4: 3.9
+  root NLL on FineWeb-Edu: 3.7
+  root NLL on Wiki26: 3.6
+  root NLL on WikiText: 4.1
+  probe_nll: 4
+  probe_nll_q0.1: 3
+  probe_nll_q0.5: 4
+  probe_nll_q0.9: 5
+  probe_nll_q0.99: 6
+  logit_entropy: 3
+  logit_margin: 2
+  attn_entropy: 1.5
+  attn_in.w_rms.mean: 1
+  attn_in.w_rms.sd: 0.05
+  attn_in.w_max_over_rms.mean: 1.1
+  attn_in.w_max_over_rms.sd: 0.0525
+  attn_in.w_kurtosis.mean: 1.2
+  attn_in.w_kurtosis.sd: 0.055
+  attn_in.w_outlier_frac.mean: 1.3
+  attn_in.w_outlier_frac.sd: 0.0575
+  attn_in.w_top_sv_ratio.mean: 1.4
+  attn_in.w_top_sv_ratio.sd: 0.06
+  attn_in.sparsity.mean: 0
+  attn_in.sparsity.sd: 0.0625
+  attn_in.act_rms.mean: 1.6
+  attn_in.act_rms.sd: 0.065
+  attn_in.act_outlier_ch_frac.mean: 1.7
+  attn_in.act_outlier_ch_frac.sd: 0.0675
+  attn_in.grad_ratio.mean: 1.8
+  attn_in.grad_ratio.sd: 0.07
+  attn_out.w_rms.mean: 1.9
+  attn_out.w_rms.sd: 0.0725
+  attn_out.w_max_over_rms.mean: 2
+  attn_out.w_max_over_rms.sd: 0.075
+  attn_out.w_kurtosis.mean: 2.1
+  attn_out.w_kurtosis.sd: 0.0775
+  attn_out.w_outlier_frac.mean: 2.2
+  attn_out.w_outlier_frac.sd: 0.08
+  attn_out.w_top_sv_ratio.mean: 2.3
+  attn_out.w_top_sv_ratio.sd: 0.0825
+  attn_out.sparsity.mean: 0
+  attn_out.sparsity.sd: 0.085
+  attn_out.act_rms.mean: 2.5
+  attn_out.act_rms.sd: 0.0875
+  attn_out.act_outlier_ch_frac.mean: 2.6
+  attn_out.act_outlier_ch_frac.sd: 0.09
+  attn_out.grad_ratio.mean: 2.7
+  attn_out.grad_ratio.sd: 0.0925
+  mlp_in.w_rms.mean: 2.8
+  mlp_in.w_rms.sd: 0.095
+  mlp_in.w_max_over_rms.mean: 2.9
+  mlp_in.w_max_over_rms.sd: 0.0975
+  mlp_in.w_kurtosis.mean: 3
+  mlp_in.w_kurtosis.sd: 0.1
+  mlp_in.w_outlier_frac.mean: 3.1
+  mlp_in.w_outlier_frac.sd: 0.1025
+  mlp_in.w_top_sv_ratio.mean: 3.2
+  mlp_in.w_top_sv_ratio.sd: 0.105
+  mlp_in.sparsity.mean: 0
+  mlp_in.sparsity.sd: 0.1075
+  mlp_in.act_rms.mean: 3.4
+  mlp_in.act_rms.sd: 0.11
+  mlp_in.act_outlier_ch_frac.mean: 3.5
+  mlp_in.act_outlier_ch_frac.sd: 0.1125
+  mlp_in.grad_ratio.mean: 3.6
+  mlp_in.grad_ratio.sd: 0.115
+  mlp_out.w_rms.mean: 3.7
+  mlp_out.w_rms.sd: 0.1175
+  mlp_out.w_max_over_rms.mean: 3.8
+  mlp_out.w_max_over_rms.sd: 0.12
+  mlp_out.w_kurtosis.mean: 3.9
+  mlp_out.w_kurtosis.sd: 0.1225
+  mlp_out.w_outlier_frac.mean: 4
+  mlp_out.w_outlier_frac.sd: 0.125
+  mlp_out.w_top_sv_ratio.mean: 4.1
+  mlp_out.w_top_sv_ratio.sd: 0.1275
+  mlp_out.sparsity.mean: 0
+  mlp_out.sparsity.sd: 0.13
+  mlp_out.act_rms.mean: 4.3
+  mlp_out.act_rms.sd: 0.1325
+  mlp_out.act_outlier_ch_frac.mean: 4.4
+  mlp_out.act_outlier_ch_frac.sd: 0.135
+  mlp_out.grad_ratio.mean: 4.5
+  mlp_out.grad_ratio.sd: 0.1375
+
+Examples (16 measured programs on similar checkpoints):
+  program: prune sparsegpt 0.5 then quant gptq 4 bit, effect on C4: 0.603, on FineWeb-Edu: 0.543, on Wiki26: 0.663, on WikiText: 0.734
+  program: prune sparsegpt 0.5 then quant gptq 4 bit, effect on C4: 0.724, on FineWeb-Edu: 0.651, on Wiki26: 0.796, on WikiText: 0.878
+  program: prune sparsegpt 0.5 then quant gptq 4 bit, effect on C4: 0.670, on FineWeb-Edu: 0.603, on Wiki26: 0.737, on WikiText: 0.814
+  program: prune sparsegpt 0.5 then quant gptq 4 bit, effect on C4: 0.804, on FineWeb-Edu: 0.724, on Wiki26: 0.884, on WikiText: 0.975
+  program: train cpt budget 1 then quant gptq 4 bit, effect on C4: 0.216, on FineWeb-Edu: 0.194, on Wiki26: 0.238, on WikiText: 0.269
+  program: train ft r 0.1 budget 1 then quant gptq 4 bit, effect on C4: 0.205, on FineWeb-Edu: 0.185, on Wiki26: 0.226, on WikiText: 0.256
+  program: quant gptq 4 bit, effect on C4: 0.326, on FineWeb-Edu: 0.293, on Wiki26: 0.359, on WikiText: 0.401
+  program: prune sparsegpt 0.5 then train lora rank 16 budget 1 then quant gptq 4 bit, effect on C4: 0.686, on FineWeb-Edu: 0.617, on Wiki26: 0.754, on WikiText: 0.833
+  program: train lora rank 16 budget 1 then quant gptq 4 bit, effect on C4: 0.174, on FineWeb-Edu: 0.156, on Wiki26: 0.191, on WikiText: 0.218
+  program: quant gptq 4 bit, effect on C4: 0.245, on FineWeb-Edu: 0.220, on Wiki26: 0.269, on WikiText: 0.304
+  program: train lora rank 16 budget 1 then quant gptq 4 bit, effect on C4: 0.194, on FineWeb-Edu: 0.175, on Wiki26: 0.213, on WikiText: 0.243
+  program: prune sparsegpt 0.5 then train lora rank 16 budget 1 then quant gptq 4 bit, effect on C4: 0.762, on FineWeb-Edu: 0.686, on Wiki26: 0.838, on WikiText: 0.924
+  program: train cpt budget 1 then quant gptq 4 bit, effect on C4: 0.240, on FineWeb-Edu: 0.216, on Wiki26: 0.264, on WikiText: 0.298
+  program: quant gptq 4 bit, effect on C4: 0.185, on FineWeb-Edu: 0.167, on Wiki26: 0.204, on WikiText: 0.232
+  program: train cpt budget 1 then quant gptq 4 bit, effect on C4: 0.180, on FineWeb-Edu: 0.162, on Wiki26: 0.198, on WikiText: 0.226
+  program: train lora rank 16 budget 1 then quant gptq 4 bit, effect on C4: 0.143, on FineWeb-Edu: 0.129, on Wiki26: 0.157, on WikiText: 0.182
+
+Query program: prune sparsegpt 0.5 then quant gptq 4 bit
+
+Answer with one JSON object with exactly these keys and numeric values: {"d_c4": float, "d_fwe": float, "d_wiki26": float, "d_wikitext": float, "q10_c4": float, "q90_c4": float}. q10_c4 and q90_c4 are the 10th and 90th percentiles of your uncertainty about d_c4.

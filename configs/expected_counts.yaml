@@ -1,0 +1,183 @@
+# Integer counts of spec Appendix A.1 and A.2. The build of the unit and
+# transition tables fails when any of them differs (registry.allow_count_drift).
+# Keys match results/data/build_report.json under "counts".
+
+counts:
+  # A.1 Registry and folders
+  parents_in_parents_json: 330
+  units_by_split:
+    train: 10011
+    val: 2694
+    test_A: 2157
+    test_B: 4542
+    test_C: 661
+    test_D: 215
+    test_E: 3090
+    test_F: 2495
+    total: 25865
+  nodes_total: 35565
+  nodes_visible: 18300
+  parents_with_folder: 165
+  units_on_folder_parents_by_split:
+    train: 4369
+    val: 1424
+    test_A: 923
+    test_B: 2883
+    test_E: 1395
+    test_F: 1072
+    total: 12066
+  registered_nodes_on_folder_parents: 16583
+  registered_nodes_on_folder_parents_visible: 8327
+  registered_nodes_on_folder_parents_visible_with_folder: 6047
+  folders_total: 7438
+  folders_root: 165
+  folders_node: 6153
+  folders_replicate: 1120
+  folders_with_state: 5166
+  folders_with_state_root: 165
+  folders_with_state_node_or_replicate: 5001
+  quantized_folders_without_state: 2272
+  folders_with_downstream: 5389
+  folders_with_downstream_root: 165
+  folders_with_downstream_endpoint: 4422
+  folders_with_downstream_replicate: 802
+  internal_node_folders_not_endpoint: 1731
+  parents_with_train_or_val_units: 111
+  labelled_train_val: 4316
+  labelled_train: 3294
+  labelled_val: 1022
+  unlabelled_train_val: 1477
+  unlabelled_train_val_with_magnitude: 1477
+  sealed_nodes_with_folder: 106
+  sealed_nodes_with_folder_test_A_endpoints: 106
+  sealed_replicate_twins: 25
+  labelled_units_through_sealed: 195
+  labelled_units_through_sealed_train: 178
+  labelled_units_through_sealed_val: 17
+  replicate_parents: 19
+  replicate_pairs_usable: 1095
+
+  # A.2 Labelled train and val units by group
+  labelled_by_length: {"1": 1524, "2": 1568, "3": 874, "4": 350}
+  labelled_by_last_op: {prune: 852, quant: 1904, train: 1560}
+  labelled_by_last_method: {wanda: 482, sparsegpt: 370, gptq: 1248, rtn: 656, ft: 543, lora: 906, cpt: 111}
+  labelled_by_seed:
+    "1": {train: 683, val: 59}
+    "2": {train: 553, val: 49}
+    "3": {train: 580, val: 50}
+    "4": {train: 569, val: 50}
+    "5": {train: 586, val: 44}
+    "6": {train: 0, val: 720}
+    non_pythia: {train: 323, val: 50}
+  labelled_by_stage_pythia:
+    step4000: 626
+    step16000: 638
+    step64000: 631
+    step100000: 615
+    step120000: 644
+    step143000: 789
+  labelled_by_size_pythia: {70m: 1266, 160m: 1274, 410m: 1403}
+  labelled_non_pythia_by_parent:
+    SmolLM2-135M@main: 35
+    SmolLM2-360M@main: 169
+    Qwen3-0.6B-Base@main: 169
+  labelled_with_cpt: 376
+  labelled_cpt_endpoint: 111
+  labelled_cpt_continue: 265
+  swapped_pairs: 59
+  swapped_pairs_parents: 20
+  swapped_pairs_by_kind: {prune_lora: 39, prune_ft: 18, three_action: 2}
+  sibling_triples:
+    prune_quant: 172
+    prune_train: 242
+    train_quant: 208
+    train_prune: 143
+    with_cpt: 153
+    with_cpt_train_quant: 27
+    with_cpt_train_prune: 126
+  candidate_sets_with_cpt:
+    sets: 1295
+    size_hist: {"1": 404, "2": 231, "3": 182, "4": 130, "5": 112, "6": 96, "7": 59, "8": 40, "9+": 41}
+    median: 3
+    sets_ge3: 660
+    units_in_sets_ge3: 3450
+  candidate_sets_main:
+    sets: 1267
+    size_hist: {"1": 396, "2": 231, "3": 195, "4": 161, "5": 115, "6": 83, "7": 44, "8": 18, "9+": 24}
+    median: 3
+    sets_ge3: 640
+    units_in_sets_ge3: 3082
+  distinct_targets: 16
+  anchor_units: 1332
+  anchor_units_train: 1116
+  anchor_units_val: 216
+  anchor_programs: 12
+  main_units_per_split:
+    heldout_seed: 672
+    new_programs: 240
+    new_programs_other: 49
+    heldout_stage: 726
+    heldout_size: 1274
+    new_family: 334
+
+# Spec sections 4.3, 4.4 and Appendix A.2b. Checked by `forkcast-eval build-splits`.
+# Keys match results/data/splits_report.json under "counts".
+splits:
+  heldout_seed:
+    all: {train_units: 3223, score_parents: 18, score_units: 720, cpt_units: 48, main_units: 672, sets_ge3: 113, units_in_sets_ge3: 531}
+  new_programs:
+    all:
+      train_units: 3294
+      score_parents: 88
+      score_units: 252
+      cpt_units: 12
+      main_units: 240
+      sets_ge3: 3
+      units_in_sets_ge3: 10
+      main_parents: 87
+      main_parents_single_unit: 24
+      strata: {seen: 187, new: 53}
+      strata_parents: {new: 42}
+  new_programs_other:
+    all: {train_units: 3294, score_parents: 3, score_units: 50, cpt_units: 1, main_units: 49, sets_ge3: 6, units_in_sets_ge3: 21}
+  heldout_stage:
+    all: {train_units: 1895, score_parents: 18, score_units: 789, cpt_units: 63, main_units: 726, sets_ge3: 105, units_in_sets_ge3: 581}
+  heldout_stage_b:
+    all: {train_units: 3154, score_parents: 18, score_units: 789, cpt_units: 63, main_units: 726, sets_ge3: 105, units_in_sets_ge3: 581}
+  heldout_size:
+    all: {train_units: 2540, score_parents: 36, score_units: 1403, cpt_units: 129, main_units: 1274, sets_ge3: 207, units_in_sets_ge3: 986}
+  new_family:
+    all: {train_units: 3943, score_parents: 3, score_units: 373, cpt_units: 39, main_units: 334, sets_ge3: 35, units_in_sets_ge3: 318}
+  loso:
+    seed1: {score_units: 742, score_parents: 18}
+    seed2: {score_units: 602, score_parents: 18}
+    seed3: {score_units: 630, score_parents: 18}
+    seed4: {score_units: 619, score_parents: 18}
+    seed5: {score_units: 630, score_parents: 18}
+    seed6: {score_units: 720, score_parents: 18}
+
+# Spec sections 5.2 and 5.6, Appendix A.3. Checked by scripts/verify_counts.py to
+# four decimals against results/noise/noise_floor.json and tau_tie.csv.
+noise:
+  pairs: 1095
+  pooled_mean: 0.0123
+  pooled_median: 0.0017
+  nf_sd: 0.0212
+  per_parent_mean: 0.0128
+  by_stage_pooled: {step4000: 0.0009, step16000: 0.0018, step64000: 0.0047, step100000: 0.0232, step120000: 0.0234, step143000: 0.0154, final: 0.0096}
+  by_last_op_pooled: {prune: 0.0214, quant: 0.0095, train: 0.0082}
+  other_sets_pooled: {fwe: 0.0120, wiki26: 0.0148, wikitext: 0.0234}
+  tau_tie_c4:
+    70m: {step4000: 0.0011, step16000: 0.0012, step64000: 0.0063, step100000: 0.0416, step120000: 0.0366, step143000: 0.0210}
+    160m: {step4000: 0.0008, step16000: 0.0013, step64000: 0.0051, step100000: 0.0260, step120000: 0.0262, step143000: 0.0405}
+    410m: {step4000: 0.0009, step16000: 0.0030, step64000: 0.0029, step100000: 0.0056, step120000: 0.0059, step143000: 0.0084}
+    SmolLM2-135M@main: 0.0096
+
+# Spec Appendix A.3, held-out seed 6 regression numbers (step 2a). Computed by
+# scripts/verify_counts.py from results/predictions/heldout_seed/*/all.csv.
+# "all" uses the 720 score units including cpt; "main" the 672 main units.
+heldout_seed_regression:
+  parent_copy: {all: {per_parent: 0.3979, pooled: 0.3979, covered: 720}, main: {per_parent: 0.3990, covered: 672}}
+  program_mean: {all: {per_parent: 0.2594, pooled: 0.2618, covered: 582}, main: {per_parent: 0.2611, covered: 541}}
+  lookup: {all: {per_parent: 0.0653, pooled: 0.0667, covered: 396}, main: {per_parent: 0.0649, covered: 358}}
+  action_mean: {all: {per_parent: 0.3133, covered: 720}}

@@ -1,0 +1,95 @@
+# Split definitions as data (spec sections 4.3 and 4.4).
+#
+# Every side is a filter over the unit table. A filter is a mapping of column
+# to value: a scalar means equality, a list means membership, and a mapping
+# with `in` or `not_in` means membership or its negation. A list of mappings is
+# the union of its members. Every side is first restricted to labelled,
+# non-sealed, non-magnitude units (section 4, first paragraph).
+#
+# `inner` names the inner fold rule of section 4.6: `parents` (5 folds grouped
+# by parent), `units` (5 folds over training units, new_programs), `seeds` (one
+# inner fold per training seed, loso).
+
+splits:
+  heldout_seed:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5]}
+    score: {family: pythia, seed: 6}
+    inner: parents
+
+  new_programs:
+    train: {split: train}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5], split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  new_programs_other:
+    train: {split: train}
+    score: {family: [smollm2, qwen3], split: val}
+    inner: units
+    strata:
+      seen: {program_seen_any: true}
+      new: {program_seen_any: false}
+
+  # Q1 default: train on steps 4k, 16k and 64k.
+  heldout_stage:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: [step4000, step16000, step64000]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: step143000}
+    inner: parents
+
+  # Q1 variant: steps 100k and 120k join the training side.
+  heldout_stage_b:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: [step4000, step16000, step64000, step100000, step120000]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], stage: step143000}
+    inner: parents
+
+  heldout_size:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6], size_label: [70m, 160m]}
+    score: {family: pythia, seed: [1, 2, 3, 4, 5, 6], size_label: 410m}
+    inner: parents
+
+  new_family:
+    train: {family: pythia, seed: [1, 2, 3, 4, 5, 6]}
+    score: {family: [smollm2, qwen3]}
+    inner: parents
+
+# Leave-one-seed-out (section 4.4). Fold k scores seed k. The training side is
+# every other Pythia seed plus the non-Pythia parents.
+folds:
+  loso:
+    inner: seeds
+    folds:
+      seed1:
+        train: [{family: pythia, seed: {not_in: [1]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 1}
+      seed2:
+        train: [{family: pythia, seed: {not_in: [2]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 2}
+      seed3:
+        train: [{family: pythia, seed: {not_in: [3]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 3}
+      seed4:
+        train: [{family: pythia, seed: {not_in: [4]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 4}
+      seed5:
+        train: [{family: pythia, seed: {not_in: [5]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 5}
+      seed6:
+        train: [{family: pythia, seed: {not_in: [6]}}, {family: {not_in: [pythia]}}]
+        score: {family: pythia, seed: 6}
+
+# Sealed tiers (section 4.5). Built only behind the unseal switch.
+sealed:
+  sealed_test_A:
+    train: {split: [train, val]}
+    score: {split: test_A}
+    inner: parents
+  sealed_test_B:
+    train: {split: [train, val]}
+    score: {split: test_B}
+    inner: parents
+  sealed_test_E:
+    train: {split: [train, val]}
+    score: {split: test_E}
+    inner: parents

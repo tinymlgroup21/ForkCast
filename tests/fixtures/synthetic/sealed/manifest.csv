@@ -1,0 +1,10 @@
+parent,node,split,has_labels
+fakeia-10m-seed1@step100,fc336bd92254ba69,train,visible_copy
+fakeia-10m-seed1@step200,07c2b90b46d657f1,train,visible_copy
+fakeia-10m-seed2@step100,9ea32a54e29dd282,val,true
+fakeia-10m-seed2@step200,5f29651782afac64,val,true
+fakeia-20m-seed1@step100,d455c1a094bcac72,train,visible_copy
+fakeia-20m-seed1@step200,32f1006d55c454dd,train,visible_copy
+fakeia-20m-seed2@step100,1b0fcc9678aee220,val,true
+fakeia-20m-seed2@step200,6ced85834ce8e3bd,val,true
+otherfam-135m@final,60c54a3619389582,train,true

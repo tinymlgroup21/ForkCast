@@ -1,0 +1,22 @@
+{
+ "parent": "/fake/hf_cache/hub/models--FakeOrg--otherfam-135m/snapshots/0123abcd",
+ "action": {
+  "bits": 4,
+  "method": "rtn",
+  "op": "quant"
+ },
+ "gpu_seconds": {
+  "load": 0.5,
+  "action": 0.5,
+  "downstream": 50.0,
+  "nll_heldout_c4": 0.5,
+  "nll_heldout_fwe": 0.5,
+  "nll_heldout_wiki26": 0.5,
+  "nll_wikitext_val": 0.5
+ },
+ "check": {
+  "sparsity": 0.0,
+  "max_levels_in_group": 16
+ },
+ "stored_dtype": null
+}

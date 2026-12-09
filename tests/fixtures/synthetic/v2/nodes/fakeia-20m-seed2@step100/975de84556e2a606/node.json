@@ -1,0 +1,48 @@
+{
+ "parent": "/fake/nodes_v2/fakeia-20m-seed2@step100/c6ce54622aad219d/ckpt",
+ "action": {
+  "budget": 1,
+  "kind": "lora",
+  "op": "train",
+  "rank": 16,
+  "slot": 1,
+  "lr": 0.0005,
+  "schedule": "cosine",
+  "keep_mask": true,
+  "micro_batch": 16,
+  "eta0": 0.0005,
+  "eta0_source": "published"
+ },
+ "gpu_seconds": {
+  "load": 0.5,
+  "train": 100.0,
+  "save": 0.3,
+  "probe": 1.0,
+  "downstream": 50.0,
+  "nll_heldout_c4": 0.5,
+  "nll_heldout_fwe": 0.5,
+  "nll_heldout_wiki26": 0.5,
+  "nll_wikitext_val": 0.5
+ },
+ "ckpt": "/fake/nodes_v2/fakeia-20m-seed2@step100/975de84556e2a606/ckpt",
+ "stored_dtype": "float16",
+ "steps": 256,
+ "tokens": 134217728,
+ "lr_integral": 0.06425,
+ "world_size": 1,
+ "accum": 16,
+ "final_loss": 3.7904999999999998,
+ "train_kernels": false,
+ "train_fast": [],
+ "check": {
+  "zero_fraction_parent": 0.5,
+  "zero_fraction": 0.5
+ },
+ "labelled": true,
+ "nll": {
+  "heldout_c4": 3.9905,
+  "heldout_fwe": 3.75145,
+  "heldout_wiki26": 3.72955,
+  "wikitext_val": 4.2786
+ }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forkcast-eval"
+version = "0.1.0"
+description = "ForkCast evaluation: data loading, splits, noise floor, benchmark methods, metrics and tables"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "scipy",
+  "scikit-learn",
+  "lightgbm",
+  "pyyaml",
+  "tabulate",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["pytest"]
+
+[project.scripts]
+forkcast-eval = "forkcast_eval.cli:main"
+
+[tool.setuptools]
+packages = ["forkcast_eval", "forkcast_eval.methods", "forkcast_eval.analyses", "forkcast_eval.tables"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_data: needs data/forkcast_db; skipped when the folder is absent"]

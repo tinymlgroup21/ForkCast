@@ -1,0 +1,101 @@
+# The ForkCast method (spec section 6.9): a fine-tuned LLM world model that reads
+# a checkpoint state and one action as text and writes the change of every
+# predicted field. Decisions F1 to F14 of the build prompt, confirmed 28 Nov 2026.
+# Variants: forkcast:effects (the four NLL changes only, milestone 1),
+# forkcast:with_history, forkcast:greedy, forkcast:fullft (not built).
+# One-shot variants (decisions O1 to O13 of the one-shot build prompt):
+# forkcast:effects:oneshot and forkcast:oneshot read the root record and the whole
+# program in one prompt and write the endpoint change from the root (O3 to O5). They
+# take every setting of this file, so that they differ from their stepwise
+# counterparts in the prompt and the target only. O1: no other order of the parts.
+# O2: oneshot combines with effects only. O7: pred is the median of the samples, q10
+# and q90 their percentiles. O8: one_shot rows only. O11: max_len and max_model_len
+# below. O12: micro_batch (effects) and micro_batch_full (full change record).
+
+# F1. Base model and adaptation. Qwen/Qwen3.5-9B (the post-trained checkpoint, not
+# Qwen3.5-9B-Base), confirmed 28 Nov 2026. With revision null the cached snapshot
+# is used and its commit hash goes into the sidecar as resolved_revision.
+model: Qwen/Qwen3.5-9B
+revision: null
+backend: vllm                # vllm (with the LoRA adapter) or transformers (with peft)
+adaptation: lora             # lora, or full for the fullft variant
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.0
+dtype: bfloat16
+
+# Training, as the team's predictor: AdamW betas 0.9 and 0.95, no weight decay,
+# constant learning rate after a warm-up of one thirtieth of the steps, global
+# batch 64, gradient clipping at 1, loss on the target tokens only.
+epochs: 3
+lr: 1.0e-4                   # LoRA
+lr_fullft: 1.0e-5            # full fine-tuning
+global_batch: 64
+micro_batch: 8               # forkcast:effects
+micro_batch_full: 2          # forkcast: sequences of about 2,900 tokens; the logits over the
+                             # vocabulary of 8 of them do not fit an 80 GB GPU (same global batch 64)
+warmup_divisor: 30
+grad_clip: 1.0
+max_len: 4096                # an example over it is refused, never cut. Smoke run of 28 Nov:
+                             # prompts 1,640 tokens on average and 1,736 at most; the 82-line
+                             # change record of the full method adds about 1,200
+
+# F5. Decoding and aggregation.
+samples: 32
+temperature: 1.0
+top_p: 1.0
+top_k: 0
+min_parsed_samples: 3        # fewer numeric samples make a field unavailable
+max_new_tokens_margin: 8     # max_new_tokens = longest training target + margin
+min_rate: 0.99               # the three parse rates below it fail the gate (recorded in the sidecar)
+
+# F9, F4.
+history_mode: without
+two_step: false
+
+# F8, F13. One inner fold serves the epoch selection and the residual percentiles;
+# the per-epoch rollout is capped at inner_eval_units inner score units.
+epoch_selection: true
+inner_eval_units: 300
+residual_inner_folds: 1
+
+# Smoke mode: 20 optimizer steps and 10 score units.
+smoke: false
+smoke_steps: 20
+smoke_units: 10
+
+# Adapters on disk. kept: once the epoch is chosen, a run deletes its inner-fold
+# adapters and its final epochs other than the kept one (about 0.17 GB each, five of
+# the six a run saves). all: keep every epoch. The sidecar lists what was removed.
+keep_adapters: kept
+
+# Inference engine.
+max_model_len: 5120           # at least max_len plus the generation margin
+gpu_memory_utilization: 0.85
+
+# dry_run: write the training examples and the sidecar without a model (laptop
+# review of the prompts); every prediction row stays unavailable.
+dry_run: false
+
+# Text format. section2: the state record and change record of the build prompt.
+# team: the prompt and target of code/wm/predictor.py (the one-line Probe and Blocks
+# format, `c4=+0.540 fwe=+0.517 ...`), for adapters the team trained; effects only.
+prompt_format: section2
+team_prompt:
+  masked: false              # the team's prompt_masked variant
+  state: full                # full, probe or none (the team's state ablation)
+  strong: false              # the team's prompt_strong variant
+  targets: [c4, fwe, wiki, w26]
+
+# A pretrained LoRA adapter: no training, the given adapter is rolled out. One path
+# for every split, or one per split name (which wins). The adapter's own base model
+# is read from its adapter_config.json and recorded; it must match `model`.
+adapter_path: null
+adapter_paths: {}
+
+# O5, one-shot only. The state fields in the target of a unit whose program ends in a
+# quantization step: unavailable (the default of O5), or measured, the measured change
+# where the endpoint has a state, as the stepwise targets of a quantization step have.
+# On v3, 1,487 quantized endpoints have a measured state (GPTQ and RTN on Pythia).
+# Either way the predicted state of a quantized endpoint is unavailable.
+oneshot_quantized_state: unavailable

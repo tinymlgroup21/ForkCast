@@ -1,0 +1,116 @@
+System: You are a world model of LLM compression. Given a checkpoint state and one action, write the change of every field after the action. Positive means the value goes up. Answer with the Change block only.
+
+Model card
+family: gpt_neox
+params: 10123456
+layers: 2
+width: 64
+heads: 4
+kv_heads: 4
+mlp_type: gelu-plain
+vocab: 1000
+
+Current compression
+sparsity: 0.5
+pattern: unstructured
+bits: 16
+
+Quality
+nll_c4: 4.332
+nll_fwe: 4.088
+nll_wiki26: 4.075
+nll_wikitext: 4.628
+acc_arc_easy: 0.6
+acc_arc_challenge: 0.55
+acc_piqa: 0.5
+acc_hellaswag: 0.45
+acc_winogrande: 0.4
+acc_lambada_openai: 0.35
+
+State
+probe_nll: 4.432
+probe_nll_q0.1: 3.432
+probe_nll_q0.5: 4.432
+probe_nll_q0.9: 5.432
+probe_nll_q0.99: 6.432
+logit_entropy: 3.043
+logit_margin: 1.957
+attn_entropy: 1.522
+attn_in.w_rms.mean: 1.022
+attn_in.w_rms.sd: 0.05
+attn_in.w_max_over_rms.mean: 1.122
+attn_in.w_max_over_rms.sd: 0.0525
+attn_in.w_kurtosis.mean: 1.222
+attn_in.w_kurtosis.sd: 0.055
+attn_in.w_outlier_frac.mean: 1.322
+attn_in.w_outlier_frac.sd: 0.0575
+attn_in.w_top_sv_ratio.mean: 1.422
+attn_in.w_top_sv_ratio.sd: 0.06
+attn_in.sparsity.mean: 0.5
+attn_in.sparsity.sd: 0.0625
+attn_in.act_rms.mean: 1.622
+attn_in.act_rms.sd: 0.065
+attn_in.act_outlier_ch_frac.mean: 1.722
+attn_in.act_outlier_ch_frac.sd: 0.0675
+attn_in.grad_ratio.mean: 1.822
+attn_in.grad_ratio.sd: 0.07
+attn_out.w_rms.mean: 1.922
+attn_out.w_rms.sd: 0.0725
+attn_out.w_max_over_rms.mean: 2.022
+attn_out.w_max_over_rms.sd: 0.075
+attn_out.w_kurtosis.mean: 2.122
+attn_out.w_kurtosis.sd: 0.0775
+attn_out.w_outlier_frac.mean: 2.222
+attn_out.w_outlier_frac.sd: 0.08
+attn_out.w_top_sv_ratio.mean: 2.322
+attn_out.w_top_sv_ratio.sd: 0.0825
+attn_out.sparsity.mean: 0.5
+attn_out.sparsity.sd: 0.085
+attn_out.act_rms.mean: 2.522
+attn_out.act_rms.sd: 0.0875
+attn_out.act_outlier_ch_frac.mean: 2.622
+attn_out.act_outlier_ch_frac.sd: 0.09
+attn_out.grad_ratio.mean: 2.722
+attn_out.grad_ratio.sd: 0.0925
+mlp_in.w_rms.mean: 2.822
+mlp_in.w_rms.sd: 0.095
+mlp_in.w_max_over_rms.mean: 2.922
+mlp_in.w_max_over_rms.sd: 0.0975
+mlp_in.w_kurtosis.mean: 3.022
+mlp_in.w_kurtosis.sd: 0.1
+mlp_in.w_outlier_frac.mean: 3.122
+mlp_in.w_outlier_frac.sd: 0.1025
+mlp_in.w_top_sv_ratio.mean: 3.222
+mlp_in.w_top_sv_ratio.sd: 0.105
+mlp_in.sparsity.mean: 0.5
+mlp_in.sparsity.sd: 0.1075
+mlp_in.act_rms.mean: 3.422
+mlp_in.act_rms.sd: 0.11
+mlp_in.act_outlier_ch_frac.mean: 3.522
+mlp_in.act_outlier_ch_frac.sd: 0.1125
+mlp_in.grad_ratio.mean: 3.622
+mlp_in.grad_ratio.sd: 0.115
+mlp_out.w_rms.mean: 3.722
+mlp_out.w_rms.sd: 0.1175
+mlp_out.w_max_over_rms.mean: 3.822
+mlp_out.w_max_over_rms.sd: 0.12
+mlp_out.w_kurtosis.mean: 3.922
+mlp_out.w_kurtosis.sd: 0.1225
+mlp_out.w_outlier_frac.mean: 4.022
+mlp_out.w_outlier_frac.sd: 0.125
+mlp_out.w_top_sv_ratio.mean: 4.122
+mlp_out.w_top_sv_ratio.sd: 0.1275
+mlp_out.sparsity.mean: 0.5
+mlp_out.sparsity.sd: 0.13
+mlp_out.act_rms.mean: 4.322
+mlp_out.act_rms.sd: 0.1325
+mlp_out.act_outlier_ch_frac.mean: 4.422
+mlp_out.act_outlier_ch_frac.sd: 0.135
+mlp_out.grad_ratio.mean: 4.522
+mlp_out.grad_ratio.sd: 0.1375
+
+Action
+quantize weights with gptq to 4-bit, group 128, act-order
+Methods: GPTQ quantizes the columns one at a time and updates the columns not yet quantized to compensate, using second-order statistics of the inputs on calibration data.
+
+Change

@@ -1,0 +1,16 @@
+# Install torch==2.11.0 first, from the PyTorch index for your CUDA version, e.g.
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu126
+# The resolved versions of everything are frozen in requirements.lock.txt.
+transformers==5.17.0
+kernels>=0.16,<0.17
+einops
+peft==0.20.0
+accelerate==1.15.0
+datasets
+lm-eval
+safetensors
+numpy
+pyarrow
+sentencepiece
+protobuf
+mwparserfromhell==0.7.2  # data/build_wiki26.py
