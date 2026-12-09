@@ -99,18 +99,6 @@ results/         reports, per-unit prediction CSVs and tables behind the numbers
 tests/           unit tests on a synthetic dataset
 ```
 
-## Citation
-
-If you use ForkCast or its dataset, please cite it ([CITATION.cff](CITATION.cff)):
-
-```bibtex
-@software{forkcast2026,
-  title  = {ForkCast: Learning the Dynamics of LLM Compression},
-  author = {Dou, Frank and Sigfstead, Sophie and Hoogenraad, Tim},
-  year   = {2026}
-}
-```
-
 ## License
 
 The code is released under the MIT License ([LICENSE](LICENSE)). Models, datasets and libraries used here keep their
