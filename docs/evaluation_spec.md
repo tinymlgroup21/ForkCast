@@ -66,7 +66,7 @@ Each question names the default the spec uses until the question is answered.
 | Q7 | Scaling laws for recovery and continued training alone have no published form in `docs/related_work.md` section 3 | The scaling-law method covers single-action prune and quantize programs, prune-then-quantize pairs and prune-then-train pairs. Other programs are unavailable for this method (section 6.5) |
 | Q8 | The proposal's fourth baseline group includes a "pruning agent" next to the few-shot LLM | Not specified here. Listed as deferred |
 | Q9 | Intervals: native per method only, or a shared conformal adjustment from the inner out-of-fold scores | Native by default. A shared conformal step is specified as an optional variant (section 7.3) |
-| Q10 | Should `test_F` (AWQ, all sealed) be part of the sealed tiers | No. Its labels are v3 only |
+| Q10 | Should `test_F` (AWQ, all held out) be part of the held-out tiers | No. Its labels are v3 only |
 | Q11 | The new-family split has three score parents. Bootstrap confidence intervals over three parents are meaningless | No interval below 6 parents (section 8.1). The per-parent values are written to the per-parent CSV of every table |
 | Q12 | The 80 state fields are the only full-state targets. Should the four NLL fields and the six downstream accuracies be predicted as part of the full state | Yes. The full-state table has field groups for them (section 9.7) |
 | Q13 | Should the GBDT use the parent's downstream accuracy as a feature. It is measured on every root but not on internal nodes | Yes for one-shot from the root. Marked unavailable on internal sources for rollout |
@@ -82,7 +82,7 @@ ForkCast predicts how a program of compression and recovery actions changes an L
 ### 1.2 In scope
 
 - Data contract, loader, unit table, transition table (sections 2 and 3).
-- Development splits inside the visible data, leave-one-seed-out folds, and the sealed tiers behind an unseal switch (section 4).
+- Development splits inside the visible data, leave-one-seed-out folds, and held-out tiers behind an unseal switch (section 4).
 - Noise floor from replicate pairs (section 5).
 - Eight benchmark methods (section 6).
 - The prediction file format that every method writes and that ForkCast will write later (section 7).
@@ -305,7 +305,7 @@ These rules come from the brief and are not configurable unless stated.
 
 The tree of one parent is the union of the `path` lists of all its registered units. The root is the implicit source of `path[0]`. The source of `path[k]` is `path[k-1]`. Every node id in a path is in `nodes.jsonl` with the same parent (checked: zero violations). The loader does not read `node.json["parent"]` to build the tree. It checks it on the 6,153 folders of registered nodes: the last path component before `/ckpt` must equal the expected source node id, or the field must point at a Hugging Face snapshot when the source is the root. Violations are logged and counted in the dataset summary (expected zero). Replicate folders are not part of any tree and are not checked here (rule 5).
 
-### 2.5 Sealed data and the unseal switch
+### 2.5 Held-out data and the unseal switch
 
 - The folder `data/forkcast_db_sealed` is opened only when the environment variable `FORKCAST_UNSEAL=1` is set and the config has `sealed.unseal: true`. Both are required.
 - Every unseal writes a line to `<results.root>/logs/unseal.log` with the UTC timestamp, the git commit, the config hash, the value of the environment variable `USER` (or `unknown` when unset), and the list of splits read.
@@ -557,7 +557,7 @@ Notes.
 
 Split name `loso`, folds `seed1` to `seed6`. Fold k: the training side is all labelled units on Pythia seeds other than k plus the three non-Pythia parents. The score side is all labelled units on seed k (18 parents, between 602 and 742 units). Each fold writes its own prediction file. The table cell for `loso` is the mean over the six folds of the per-fold value (each fold value is already a per-parent average), with a bootstrap over the 108 score parents pooled across folds. Run for the CPU methods (section 6, methods 1 to 6). Optional for the others.
 
-### 4.5 Sealed tiers
+### 4.5 Held-out tiers
 
 Run once, at the end, behind the switch of section 2.5.
 
@@ -567,12 +567,12 @@ Run once, at the end, behind the switch of section 2.5.
 | `sealed_test_B` | Same | `test_B` units on Pythia seeds 7 to 9 (2,883 registered) |
 | `sealed_test_E` | Same | `test_E` units (1,395 registered: GPTQ 3 and 5 bit, sparsity 0.4 and 0.6, budget 2) |
 
-`test_F` is excluded (Q10). Label availability inside the sealed copy is unknown until unsealed. Every sealed result states its coverage.
+`test_F` is excluded (Q10). Label availability inside the held-out copy is unknown until it is opened. Every held-out result states its coverage.
 
 ### 4.6 Hyperparameter selection
 
 - Selection never touches the score side.
-- Parent-level splits and sealed tiers: inner 5-fold cross-validation grouped by parent. Sort the training-side parent ids, permute them with `numpy.random.default_rng(0).permutation`, and assign the parent at position i to fold `i % 5`. Select the configuration with the lowest mean per-parent `d_c4` effect MAE across the inner folds. Refit on the full training side.
+- Parent-level splits and held-out tiers: inner 5-fold cross-validation grouped by parent. Sort the training-side parent ids, permute them with `numpy.random.default_rng(0).permutation`, and assign the parent at position i to fold `i % 5`. Select the configuration with the lowest mean per-parent `d_c4` effect MAE across the inner folds. Refit on the full training side.
 - `new_programs` and `new_programs_other`: the inner folds are built from the training-side train units only and never contain a val unit. Sort the training-side unit ids, permute them with `numpy.random.default_rng(0).permutation`, and assign the unit at position i to inner fold `i % 5`. The inner score set of a fold is its held-out units on every training parent. A val unit never shares a program with a train unit on the same parent, so these folds reproduce the seen and new strata of the outer split without touching the score side. The inner `d_c4` MAE per stratum goes into the sidecar.
 - `loso`: the inner folds are the five training seeds. The three non-Pythia parents are in every inner training set and never in an inner score set.
 - The inner folds are also used, for every method, to compute out-of-fold residuals for interval construction (section 6, common rules, residual percentiles) and, when enabled, for conformal calibration (section 7.3).
@@ -772,7 +772,7 @@ When a fit does not converge or has fewer than 10 training units, the law falls 
 | Library | `tabpfn` package, pinned at version 10.3.0, class `TabPFNRegressor`, with the TabPFN v2 regressor checkpoint `tabpfn-v2-regressor.ckpt` (the model of the Nature 2025 paper). The weights download from Hugging Face on first use without an account. The config records the package version and the checkpoint name |
 | Features | Identical to GBDT (section 3.3), same `state_mode` and `history_mode` |
 | Targets | The four effect targets in `one_shot` mode. Full state is not run with TabPFN by default (90 targets would take hours on CPU). Config `tabpfn.full_state: true` enables it |
-| Limits | TabPFN v2 is trained for up to 10,000 rows and 500 features. The largest training side is 4,316 units (sealed tiers), 3,943 among the development splits, and the full feature set has 193 columns (202 with history), inside the limits. The package caps CPU runs at 1,000 training rows unless `ignore_pretraining_limits=True` is passed, so the method always passes it. If a future training side exceeds 10,000 rows, the method subsamples to 10,000 with the config seed and reports it |
+| Limits | TabPFN v2 is trained for up to 10,000 rows and 500 features. The largest training side is 4,316 units (held-out tiers), 3,943 among the development splits, and the full feature set has 193 columns (202 with history), inside the limits. The package caps CPU runs at 1,000 training rows unless `ignore_pretraining_limits=True` is passed, so the method always passes it. If a future training side exceeds 10,000 rows, the method subsamples to 10,000 with the config seed and reports it |
 | Prediction | `predict(X, output_type="quantiles", quantiles=[0.1, 0.5, 0.9])` returns one array per quantile. `pred` is the median, `q10` and `q90` the other two |
 | Hyperparameters | `n_estimators` (number of ensemble configurations) in (4, 8), selected by inner cross-validation on `d_c4`. All else default |
 | Missing values | Passed as NaN |
@@ -1147,7 +1147,7 @@ Two versions: effect MAE, and skill versus parent copy. Per-parent averaging wit
 | No quantize-before-prune programs | T5 has the row with zero pairs and the reason |
 | Continue-training labels run at the full peak learning rate | Tagged `cpt`, separate row, switch `include_cpt` |
 | 1,477 train and val units without labels | Rows present, labels unavailable. They are all magnitude pruning. When v3 labels arrive under another label version, the loader is pointed at that version by `labels.version` and the same code runs |
-| Sealed tiers | Behind the unseal switch, sections 2.5 and 4.5 |
+| Held-out tiers | Behind the unseal switch, sections 2.5 and 4.5 |
 | Tokens seen for SmolLM2 and Qwen3 | Unavailable, or published totals with a source flag (Q6) |
 
 ### 10.2 Synthetic fixture

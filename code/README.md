@@ -42,5 +42,5 @@ Python packages: `env/requirements.txt` (exact versions in `env/requirements.loc
 | Scoring | `metrics.py` (effect MAE, Kendall tau, top-1, regret, coverage), `noise.py` (noise floor from replicates), `clusters.py`, `compare.py`, `cost.py`, `decision.py`, `analysis.py`, `breakdown.py`, `report_v2.py`, `report_v3.py`, `stage1.py`, `composition.py`, `state_sufficiency.py` |
 | Checks | `selftest_compress.py`, `method_check.py`, `logit_check.py`, `smoke_check.py`, `rope_check.py`, `bos_check.py`, `kernel_check.py`, `check_precision.py`, `repro_gate.py`, `convert_check.py`, `coverage.py`, `accloss_check.py`, `downstream_check.py`, and the converters `convert_*.py`, `add_tokenizer.py` |
 
-The code also handles the sealed test splits, which are not public. Every result in this repository uses only the
-train and val units. The full evaluation rules are in [docs/evaluation_spec.md](../docs/evaluation_spec.md).
+Every result in this repository uses only the train and val units. The full evaluation rules are in
+[docs/evaluation_spec.md](../docs/evaluation_spec.md).
