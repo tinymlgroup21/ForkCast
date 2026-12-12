@@ -21,19 +21,23 @@ and beyond the trained ones), or a compression method.
 
 ![Effect MAE on eight held-out settings](docs/img/results_mae.png)
 
-Means over the eight settings, on programs of 1 to 4 actions:
+Means over the eight settings and three training seeds, on programs of 1 to 4 actions:
 
 | Method | Kendall τ ↑ | Top-1 ↑ | Regret ↓ | Effect MAE ↓ |
 |---|---:|---:|---:|---:|
-| **ForkCast `ens-w`** (two ForkCast models + TabPFN-3.5, weighted) | **0.904** | 0.844 | **0.006** | 0.150 |
-| **ForkCast `half-cal`** (fixed mix, affine-calibrated) | 0.902 | 0.843 | **0.006** | 0.137 |
-| Best tabular ensemble (GBDT, CatBoost, TabPFN-3.5, weighted) | 0.893 | 0.837 | 0.007 | 0.155 |
-| GBDT + TabPFN-3.5 (affine-calibrated) | 0.889 | 0.843 | 0.006 | 0.136 |
+| **ForkCast**, order-preserving calibration | **0.904** | 0.847 | **0.005** | 0.130 |
+| **ForkCast**, calibrated for MAE | 0.898 | **0.848** | **0.005** | **0.124** |
+| **ForkCast-Open** (no TabPFN-3.5 anywhere) | 0.898 | 0.833 | 0.006 | 0.131 |
+| **ForkCast-Open**, calibrated for MAE | 0.895 | 0.835 | 0.006 | 0.126 |
+| Tabular ensemble (GBDT, CatBoost, TabPFN-3.5), calibrated | 0.894 | 0.838 | 0.007 | 0.127 |
+| TabPFN-3.5, calibrated | 0.892 | 0.839 | 0.007 | 0.129 |
 | TabPFN-3.5 | 0.892 | 0.839 | 0.007 | 0.172 |
+| Open tabular ensemble (GBDT, CatBoost, TabICLv2, TabDPT) | 0.884 | 0.819 | 0.007 | 0.153 |
+| ForkCast LLM alone (Qwen3.5-9B, direct) | 0.876 | 0.827 | 0.010 | 0.208 |
 | GBDT (quantile) | 0.874 | 0.822 | 0.008 | 0.183 |
-| ForkCast LLM alone (Qwen3.5-9B) | 0.872 | 0.813 | 0.010 | 0.210 |
 | TabDPT | 0.866 | 0.818 | 0.007 | 0.197 |
 | CatBoost | 0.860 | 0.775 | 0.010 | 0.182 |
+| Replicate noise ceiling | 0.978 | 0.948 | 0.001 | 0.017 |
 
 How to read the table:
 
@@ -42,13 +46,30 @@ How to read the table:
 - **Top-1** is how often the method picks the best program.
 - **Regret** is how much worse the chosen program is than the true best one.
 - **MAE** is the error of the predicted change in held-out C4 loss, in nats per token.
+- The **noise ceiling** is how well two repeated runs of the same program agree with each other.
 
-Against TabPFN-3.5, `ens-w` ranks programs significantly better on five of the eight settings and worse on none.
-The two ForkCast models in the ensemble are never trained on TabPFN-3.5 outputs: TabPFN-3.5 enters only when the
-finished predictions are averaged. Calibration lowers the MAE of tabular methods by a similar amount, so `half-cal`'s advantage is in ranking (+0.013 τ
-over the calibrated tabular ensemble), not in MAE. The full tables, paired confidence intervals and per-length results are in
-[results/multi_action_8axis.md](results/multi_action_8axis.md). Single actions are covered in
+ForkCast is a weighted ensemble of two fine-tuned LLM forecasters and TabPFN-3.5. ForkCast-Open replaces TabPFN-3.5
+with open-licence tabular models (GBDT, CatBoost, TabICLv2, TabDPT). The LLM forecasters are never trained on
+TabPFN-3.5 outputs: TabPFN-3.5 enters only when the finished predictions are averaged.
+
+Note: the table reports means over three training seeds. The figure above, the per-unit prediction CSVs in `results/`
+and the tables that `bash reproduce.sh` recomputes from those CSVs come from the initial single-seed snapshot, so
+they do not match this table exactly. The single-seed tables, paired confidence intervals and per-length results are
+in [results/multi_action_8axis.md](results/multi_action_8axis.md). Single actions are covered in
 [results/single_action.md](results/single_action.md).
+
+## What we found
+
+- **Compression steps do not simply add up.** Quantization steps are nearly additive when no recovery follows a
+  pruning step (median interaction |I| ≤ 0.002 nats), but recovering after pruning interacts strongly with the steps
+  before it (I = −0.82 to −1.07 nats), and pruning before recovering beats the reverse order by 1.055 nats on
+  average. Order is also hard to guess: across 408 mirrored prune→quantize and quantize→prune pairs, on the 58 pairs
+  whose order clearly matters and whose single steps were measured, the "milder step first" rule picks the better
+  order only 25.9% of the time, while always pruning first is right 74.1% of the time.
+- **The current checkpoint is almost all you need to know.** An 80-number probe of the intermediate checkpoint cuts
+  the error of predicting a recovery step by 58% (MAE 0.347 → 0.146 nats) compared with knowing the full action
+  history, and adding the whole earlier path on top of the probe improves it by only 0.003 nats, 8× below the
+  replicate noise: multi-step compression is close to Markov.
 
 ## Get started
 
