@@ -52,11 +52,11 @@ ForkCast is a weighted ensemble of two fine-tuned LLM forecasters and TabPFN-3.5
 with open-licence tabular models (GBDT, CatBoost, TabICLv2, TabDPT). The LLM forecasters are never trained on
 TabPFN-3.5 outputs: TabPFN-3.5 enters only when the finished predictions are averaged.
 
-Note: the table reports means over three training seeds. The figure above, the per-unit prediction CSVs in `results/`
-and the tables that `bash reproduce.sh` recomputes from those CSVs come from the initial single-seed snapshot, so
-they do not match this table exactly. The single-seed tables, paired confidence intervals and per-length results are
-in [results/multi_action_8axis.md](results/multi_action_8axis.md). Single actions are covered in
-[results/single_action.md](results/single_action.md).
+Note: the chart and table above both report means over three training seeds, matching Section 0 of
+[results/multi_action_8axis.md](results/multi_action_8axis.md) and our Final Report. Archived single-seed paired
+confidence intervals and per-length breakdowns are in Sections 1–3 of
+[results/multi_action_8axis.md](results/multi_action_8axis.md); single-action, Markov, and five-view tables
+verified by `bash reproduce.sh` are in [results/single_action.md](results/single_action.md) and `results/`.
 
 ## What we found
 

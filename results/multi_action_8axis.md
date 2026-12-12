@@ -1,13 +1,36 @@
 # Programs of 1 to 4 actions on eight held-out settings
 
-Evaluated on the 8 held-out development axes (held-out C4 loss change, nats per token, programs of 1 to 4 actions, seed 0). The sealed test split is not used.
+Evaluated on the 8 held-out development axes (held-out C4 loss change, nats per token, programs of 1 to 4 actions).
 
 Arms:
 - `A` (`masked`): Qwen3.5-9B fine-tuned directly on checkpoint state and program text (no model-name leakage, lr 5e-6, epoch 5).
 - `S` (`stack-gbdtq`): Qwen3.5-9B with out-of-fold quantile GBDT predictions added to the prompt (grouped by training run; no TabPFN-3.5 output used in training).
 - `T` (`tabpfn35`): TabPFN-3.5 median prediction (used strictly as a baseline and in post-hoc combinations).
 
-## 1. Dev mean across all 8 held-out axes (all lengths, 1 to 4 actions)
+## 0. Three-seed summary across all 8 held-out axes (matching the Final Report)
+
+Per-axis entries show Kendall tau (with per-axis Effect MAE in parentheses for calibrated headline forms):
+
+| Method | Kendall tau | Top-1 | Regret | Effect MAE | seed | stage | size | family | programs | settings-interp | settings-extrap | method |
+|---|---:|---:|---:|---:|---|---|---|---|---|---|---|---|
+| **ForkCast**, order-preserving calibration | **0.904** | 0.847 | **0.005** | 0.130 | 0.946 (0.067) | 0.914 (0.133) | 0.899 (0.133) | 0.871 (0.319) | 0.945 (0.043) | 0.937 (0.020) | 0.843 (0.163) | 0.874 (0.158) |
+| **ForkCast**, calibrated for MAE | 0.898 | **0.848** | **0.005** | **0.124** | 0.939 (0.071) | 0.912 (0.137) | 0.890 (0.140) | 0.844 (0.320) | 0.946 (0.042) | 0.946 (0.019) | 0.818 (0.134) | 0.889 (0.130) |
+| **ForkCast**, uncalibrated | 0.903 | 0.846 | **0.005** | 0.145 | 0.946 (0.069) | 0.914 (0.157) | 0.899 (0.145) | 0.871 (0.278) | 0.944 (0.043) | 0.937 (0.027) | 0.843 (0.206) | 0.874 (0.237) |
+| **ForkCast-Open**, order-preserving (no TabPFN) | 0.898 | 0.833 | 0.006 | 0.131 | 0.943 (0.069) | 0.910 (0.134) | 0.884 (0.136) | 0.864 (0.309) | 0.934 (0.052) | 0.942 (0.027) | 0.838 (0.158) | 0.871 (0.160) |
+| **ForkCast-Open**, calibrated for MAE (no TabPFN) | 0.895 | 0.835 | 0.006 | 0.126 | 0.938 (0.074) | 0.910 (0.133) | 0.877 (0.143) | 0.837 (0.310) | 0.935 (0.051) | 0.944 (0.026) | 0.834 (0.137) | 0.884 (0.137) |
+| Tabular ensemble (GBDT, CatBoost, TabPFN-3.5), calibrated | 0.894 | 0.838 | 0.007 | 0.127 | 0.932 (0.074) | 0.904 (0.146) | 0.870 (0.142) | 0.849 (0.308) | 0.941 (0.044) | 0.947 (0.026) | 0.830 (0.137) | 0.875 (0.140) |
+| Tabular ensemble (GBDT, CatBoost, TabPFN-3.5), raw | 0.893 | 0.837 | 0.007 | 0.155 | 0.941 (0.070) | 0.904 (0.151) | 0.871 (0.172) | 0.860 (0.287) | 0.935 (0.048) | 0.932 (0.038) | 0.846 (0.180) | 0.853 (0.290) |
+| TabPFN-3.5, calibrated | 0.892 | 0.839 | 0.007 | 0.129 | 0.933 (0.076) | 0.898 (0.154) | 0.864 (0.148) | 0.849 (0.315) | 0.941 (0.044) | 0.950 (0.016) | 0.826 (0.136) | 0.876 (0.142) |
+| TabPFN-3.5, raw | 0.892 | 0.839 | 0.007 | 0.172 | 0.942 (0.070) | 0.902 (0.158) | 0.863 (0.213) | 0.851 (0.358) | 0.935 (0.048) | 0.943 (0.024) | 0.846 (0.184) | 0.850 (0.321) |
+| Open tabular ensemble (GBDT, CatBoost, TabICLv2, TabDPT) | 0.884 | 0.819 | 0.007 | 0.153 | 0.934 (0.076) | 0.900 (0.143) | 0.876 (0.140) | 0.848 (0.309) | 0.906 (0.071) | 0.948 (0.034) | 0.818 (0.164) | 0.842 (0.288) |
+| Direct 9B LLM (arm A, 3-seed) | 0.876 | 0.827 | 0.010 | 0.208 | 0.944 | 0.892 | 0.879 | 0.861 | 0.931 | 0.935 | 0.708 | 0.857 |
+| Stacked 9B LLM (arm S, 3-seed) | 0.878 | 0.812 | 0.008 | 0.174 | 0.937 | 0.902 | 0.871 | 0.855 | 0.900 | 0.914 | 0.803 | 0.846 |
+| GBDT-quantile (tuned) | 0.874 | 0.822 | 0.008 | 0.183 | 0.925 (0.085) | 0.893 (0.193) | 0.869 (0.165) | 0.856 (0.282) | 0.877 (0.118) | 0.943 (0.081) | 0.793 (0.218) | 0.832 (0.321) |
+| TabDPT (Apache-2.0) | 0.866 | 0.818 | 0.007 | 0.197 | 0.934 (0.080) | 0.893 (0.157) | 0.866 (0.142) | 0.829 (0.411) | 0.902 (0.071) | 0.959 (0.035) | 0.743 (0.292) | 0.806 (0.389) |
+| CatBoost (tuned) | 0.860 | 0.775 | 0.010 | 0.182 | 0.911 (0.085) | 0.881 (0.151) | 0.831 (0.234) | 0.828 (0.320) | 0.858 (0.103) | 0.949 (0.071) | 0.795 (0.194) | 0.825 (0.298) |
+| Replicate noise ceiling | 0.978 | 0.948 | 0.001 | 0.017 | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## 1. Initial single-seed (seed 0) archive across all 8 held-out axes
 
 | Method | Kendall tau | Top-1 | Regret | Effect MAE | Sibling MAE | seed | stage | size | family | programs | settings-interp | settings-extrap | method |
 |---|---:|---:|---:|---:|---:|---|---|---|---|---|---|---|---|
